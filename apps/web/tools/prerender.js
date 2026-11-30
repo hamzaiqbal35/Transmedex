@@ -63,6 +63,111 @@ async function startServer() {
   });
 }
 
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function generateStaticSnapshots() {
+  const baseIndexPath = path.join(buildDir, 'index.html');
+  if (!fs.existsSync(baseIndexPath)) {
+    console.warn('Base index.html not found in buildDir, skipping static snapshots.');
+    return;
+  }
+
+  const baseHtml = fs.readFileSync(baseIndexPath, 'utf-8');
+  let count = 0;
+
+  for (const route of routes) {
+    if (route === '/') continue;
+
+    const meta = seoConfig[route] || {};
+    const title = meta.title || 'TransMedex | Medical Billing Services';
+    const description =
+      meta.description ||
+      'TransMedex delivers AAPC-certified medical billing, coding, and RCM services across all 50 US states.';
+    const canonical = meta.canonical || `https://www.transmedex.org${route}`;
+    const ogTitle = meta.og?.title || title;
+    const ogDescription = meta.og?.description || description;
+    const ogImage = meta.og?.image
+      ? `https://www.transmedex.org${meta.og.image}`
+      : 'https://www.transmedex.org/clinic-reception.jpg';
+    const schemaJson = meta.schema
+      ? JSON.stringify(meta.schema)
+      : JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: title,
+          url: canonical,
+          description,
+        });
+
+    const cleanH1 = title.split('|')[0].trim();
+
+    let html = baseHtml;
+    html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+    html = html.replace(
+      /<meta name="description"[^>]*>/i,
+      `<meta name="description" content="${escapeHtml(description)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<link rel="canonical"[^>]*>/i,
+      `<link rel="canonical" href="${escapeHtml(canonical)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<meta property="og:url"[^>]*>/i,
+      `<meta property="og:url" content="${escapeHtml(canonical)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<meta property="og:title"[^>]*>/i,
+      `<meta property="og:title" content="${escapeHtml(ogTitle)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<meta property="og:description"[^>]*>/i,
+      `<meta property="og:description" content="${escapeHtml(ogDescription)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<meta property="og:image"[^>]*>/i,
+      `<meta property="og:image" content="${escapeHtml(ogImage)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<meta name="twitter:url"[^>]*>/i,
+      `<meta name="twitter:url" content="${escapeHtml(canonical)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<meta name="twitter:title"[^>]*>/i,
+      `<meta name="twitter:title" content="${escapeHtml(ogTitle)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<meta name="twitter:description"[^>]*>/i,
+      `<meta name="twitter:description" content="${escapeHtml(ogDescription)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<meta name="twitter:image"[^>]*>/i,
+      `<meta name="twitter:image" content="${escapeHtml(ogImage)}" data-react-helmet="true" />`
+    );
+    html = html.replace(
+      /<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/i,
+      `<script type="application/ld+json" data-react-helmet="true">${schemaJson}</script>`
+    );
+    html = html.replace(
+      /<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i,
+      `<div id="root"><main><h1>${escapeHtml(cleanH1)}</h1><p>${escapeHtml(description)}</p><section><h2>TransMedex Healthcare Revenue Cycle Services</h2><p><a href="/services">Explore Billing Services</a> | <a href="/contact">Schedule a Consultation</a></p></section></main></div>\n\t<script type="module"`
+    );
+
+    const routePath = `${route.substring(1)}/index.html`;
+    const outputPath = path.join(buildDir, routePath);
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    fs.writeFileSync(outputPath, html);
+    count++;
+  }
+
+  console.log(`✓ Generated ${count} static SEO route snapshots without Puppeteer.`);
+}
+
 async function prerender() {
   if (
     process.env.SKIP_PRERENDER === 'true' ||
@@ -70,7 +175,8 @@ async function prerender() {
     process.env.VERCEL === '1' ||
     process.env.CI === 'true'
   ) {
-    console.log('Skipping headless Puppeteer prerender in CI/Vercel environment.');
+    console.log('CI/Vercel environment detected; generating static SEO snapshots.');
+    generateStaticSnapshots();
     return;
   }
 
