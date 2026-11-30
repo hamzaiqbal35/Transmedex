@@ -6,6 +6,6 @@ try {
   console.warn('Notice: generate-llms.js skipped:', err.message);
 }
 
-execSync('npx vite build --outDir ../../dist/apps/web', { stdio: 'inherit' });
+execSync('npx vite build --outDir dist', { stdio: 'inherit' });
 
 execSync('node tools/prerender.js', { stdio: 'inherit' });

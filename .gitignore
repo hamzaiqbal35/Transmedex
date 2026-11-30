@@ -12,6 +12,7 @@ apps/api/src/routes/seo.js
 
 # Build & Distribution outputs
 dist/
+apps/web/dist/
 build/
 .next/
 out/

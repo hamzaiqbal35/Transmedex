@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /hcgi/
-
-Sitemap: https://www.transmedex.org/sitemap.xml

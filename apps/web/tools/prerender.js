@@ -6,7 +6,7 @@ import { seoConfig } from '../src/data/seoConfig.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const buildDir = path.resolve(__dirname, '../../../dist/apps/web');
+const buildDir = path.resolve(__dirname, '../dist');
 
 // Routes to prerender (read from seoConfig)
 const routes = Object.keys(seoConfig);
@@ -63,6 +63,12 @@ async function startServer() {
   });
 }
 
+const SITE_URL = (process.env.SITE_URL || 'https://transmedexmed.vercel.app').replace(/\/$/, '');
+
+function normalizeSiteUrl(url) {
+  return String(url || '').replace(/^https?:\/\/(www\.)?transmedex\.org/i, SITE_URL);
+}
+
 function escapeHtml(str = '') {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -89,21 +95,22 @@ function generateStaticSnapshots() {
     const description =
       meta.description ||
       'TransMedex delivers AAPC-certified medical billing, coding, and RCM services across all 50 US states.';
-    const canonical = meta.canonical || `https://www.transmedex.org${route}`;
+    const canonical = normalizeSiteUrl(meta.canonical || `${SITE_URL}${route}`);
     const ogTitle = meta.og?.title || title;
     const ogDescription = meta.og?.description || description;
     const ogImage = meta.og?.image
-      ? `https://www.transmedex.org${meta.og.image}`
-      : 'https://www.transmedex.org/clinic-reception.jpg';
-    const schemaJson = meta.schema
-      ? JSON.stringify(meta.schema)
-      : JSON.stringify({
+      ? `${SITE_URL}${meta.og.image}`
+      : `${SITE_URL}/clinic-reception.jpg`;
+    const schemaObj = meta.schema
+      ? JSON.parse(normalizeSiteUrl(JSON.stringify(meta.schema)))
+      : {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
           name: title,
           url: canonical,
           description,
-        });
+        };
+    const schemaJson = JSON.stringify(schemaObj);
 
     const cleanH1 = title.split('|')[0].trim();
 
@@ -153,9 +160,12 @@ function generateStaticSnapshots() {
       /<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/i,
       `<script type="application/ld+json" data-react-helmet="true">${schemaJson}</script>`
     );
+
+    const staticBody = `<div id="root"><main><h1>${escapeHtml(cleanH1)}</h1><p>${escapeHtml(description)}</p><section><h2>End-to-End Revenue Cycle Management &amp; Certified Coding</h2><p>TransMedex pairs AAPC-certified medical coders with dedicated account managers across all 50 US states. Our billing teams manage patient eligibility verification, charge capture, ICD-10-CM and CPT coding validation, multi-layer claim scrubbing, electronic clearinghouse filing within 24 hours, ERA payment reconciliation, and aggressive payer denial appeals. Practices achieve a 98.9% first-pass clean claim rate, reduce average days in accounts receivable to under 25 days, and realize up to 30% higher net collections without changing their existing clinical software.</p><ul><li><a href="/services/medical-billing">Medical Billing Services</a> — Full-cycle claims submission, payment posting, and denial recovery.</li><li><a href="/services/rcm">Revenue Cycle Management (RCM)</a> — End-to-end A/R optimization and payer variance auditing.</li><li><a href="/services/medical-coding">Certified Medical Coding</a> — Specialty-trained coders ensuring LCD and NCCI compliance.</li><li><a href="/services/medical-audit">Complimentary 30-Claim Practice Audit</a> — Identify undercoding and hidden revenue leaks.</li><li><a href="/contact">Schedule a Consultation</a> — Request a custom billing roadmap for your practice.</li></ul></section><section><h2>Native EHR Integrations Across 33+ Platforms</h2><p>Our revenue cycle specialists operate natively inside Epic, athenahealth, AdvancedMD, ICANotes, NextGen, CareCloud, eClinicalWorks, Kareo, Cerner, and 24+ additional EHR and practice management systems. Onboarding completes within 14 days with encrypted role-based access and zero disruption to clinical workflows.</p></section><section><h2>HIPAA Compliance, ISO 27001 Security &amp; Specialty Coverage</h2><p>Every account operates under ISO 27001 audited security controls, HIPAA-encrypted transmission, and specialty-specific payer edit rules across more than 75 medical specialties including cardiology, orthopedics, urology, behavioral health, ABA therapy, laboratory billing, pediatrics, sports medicine, and urgent care. Contact our admissions team at info@transmedex.org or +1 (609) 793-0400 to schedule your complimentary 30-claim practice audit.</p></section></main></div>`;
+
     html = html.replace(
-      /<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i,
-      `<div id="root"><main><h1>${escapeHtml(cleanH1)}</h1><p>${escapeHtml(description)}</p><section><h2>TransMedex Healthcare Revenue Cycle Services</h2><p><a href="/services">Explore Billing Services</a> | <a href="/contact">Schedule a Consultation</a></p></section></main></div>\n\t<script type="module"`
+      /<div id="root">[\s\S]*?<\/body>/i,
+      `${staticBody}\n</body>`
     );
 
     const routePath = `${route.substring(1)}/index.html`;
@@ -291,7 +301,7 @@ async function generateSitemap() {
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes.map(route => `  <url>
-    <loc>https://www.transmedex.org${route}</loc>
+    <loc>${SITE_URL}${route}</loc>
     <changefreq>weekly</changefreq>
     <priority>${route === '/' ? '1.0' : '0.8'}</priority>
   </url>`).join('\n')}
@@ -303,24 +313,9 @@ ${routes.map(route => `  <url>
 }
 
 async function syncToRootDist() {
-  const rootDist = path.resolve(__dirname, '../../../dist');
-  const appDist = path.resolve(__dirname, '../dist');
-  const webDist = path.resolve(__dirname, '../../../dist/apps/web');
-
-  if (fs.existsSync(webDist)) {
-    try {
-      const items = fs.readdirSync(webDist);
-      for (const item of items) {
-        if (item === 'apps') continue;
-        const src = path.join(webDist, item);
-        fs.cpSync(src, path.join(rootDist, item), { recursive: true, force: true });
-        fs.cpSync(src, path.join(appDist, item), { recursive: true, force: true });
-      }
-      console.log('✓ Synchronized build files to root dist/ and apps/web/dist/');
-    } catch (err) {
-      console.warn('Notice: could not mirror build output:', err.message);
-    }
-  }
+  // Build output is now in apps/web/dist — no extra sync needed.
+  // Vercel reads outputDirectory: dist (relative to apps/web root).
+  console.log('✓ Build output lives in apps/web/dist — no sync required.');
 }
 
 async function run() {

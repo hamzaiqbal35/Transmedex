@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /hcgi/
 
-Sitemap: https://www.transmedex.org/sitemap.xml
+Sitemap: https://transmedexmed.vercel.app/sitemap.xml

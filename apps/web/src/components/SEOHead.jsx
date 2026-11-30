@@ -9,21 +9,31 @@ function SEOHead({ defaultTitle = 'TransMedex | Medical Billing Services Company
   
   const pageSEO = seoConfig[currentPath] || {};
   
+  const siteOrigin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : import.meta.env.VITE_SITE_URL || 'https://transmedexmed.vercel.app';
+
+  const normalizeSiteUrl = (url) =>
+    url.replace(/^https?:\/\/(www\.)?transmedex\.org/i, siteOrigin);
+
   const title = pageSEO.title || defaultTitle;
   const description = pageSEO.description || defaultDescription;
-  const canonical = pageSEO.canonical || `https://www.transmedex.org${currentPath === '/' ? '' : currentPath}`;
+  const canonical = normalizeSiteUrl(
+    pageSEO.canonical || `${siteOrigin}${currentPath === '/' ? '/' : currentPath}`
+  );
   const robots = pageSEO.robots || 'index, follow';
   
   const og = pageSEO.og || {};
   const ogTitle = og.title || title;
   const ogDescription = og.description || description;
-  const ogImage = og.image ? `https://www.transmedex.org${og.image}` : 'https://www.transmedex.org/logo.png';
-  const ogUrl = og.url || canonical;
+  const ogImage = og.image ? `${siteOrigin}${og.image}` : `${siteOrigin}/clinic-reception.jpg`;
+  const ogUrl = og.url ? normalizeSiteUrl(og.url) : canonical;
 
   const twitter = pageSEO.twitter || {};
   const twitterTitle = twitter.title || ogTitle;
   const twitterDescription = twitter.description || ogDescription;
-  const twitterImage = twitter.image ? `https://www.transmedex.org${twitter.image}` : ogImage;
+  const twitterImage = twitter.image ? `${siteOrigin}${twitter.image}` : ogImage;
 
   return (
     <Helmet>
