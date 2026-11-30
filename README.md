@@ -15,10 +15,10 @@ A modern, full-stack web platform for medical billing, certified coding, practic
   - [Installation](#installation)
   - [Environment Configuration](#environment-configuration)
   - [Local Development](#local-development)
-- [Production Build & Deployment](#production-build--deployment)
+- [Production Build &amp; Deployment](#production-build--deployment)
 - [API Reference](#api-reference)
-- [SEO & Metadata Architecture](#seo--metadata-architecture)
-- [Security & Performance Engineering](#security--performance-engineering)
+- [SEO &amp; Metadata Architecture](#seo--metadata-architecture)
+- [Security &amp; Performance Engineering](#security--performance-engineering)
 - [Scripts Reference](#scripts-reference)
 - [License](#license)
 
@@ -54,7 +54,9 @@ TransMedex is engineered as a high-performance monorepo utilizing npm workspaces
 ## Core Platform Capabilities
 
 ### 1. Comprehensive Healthcare Route Coverage
+
 The application dynamically supports **175+ production routes** structured around primary healthcare buyer personas:
+
 * **All 50 US States:** Tailored local billing compliance, Medicaid regulations, regional carrier guidelines, and state-specific billing considerations (`/states/[state-name]`).
 * **33 Major EHR / EMR Integrations:** Dedicated workflows for Epic Systems, Cerner (Oracle Health), AthenaHealth, eClinicalWorks, Kareo, NextGen, Allscripts, AdvancedMD, CareCloud, WebPT, and more (`/emr/[ehr-slug]`).
 * **16 Core Billing & RCM Services:** In-depth landing pages covering Revenue Cycle Management (RCM), Denial Management, Medical Coding, Chart Auditing, Account Receivables (A/R) Recovery, MIPS & MACRA Consulting, Credentialing, and Patient Billing (`/services/[service-slug]`).
@@ -62,6 +64,7 @@ The application dynamically supports **175+ production routes** structured aroun
 * **Healthcare Knowledge Base:** Medical coding updates, reimbursement news, and payer policy analyses (`/blog`).
 
 ### 2. High-Performance Build Pipeline
+
 * **Build-Time Prerendering (`tools/prerender.js`):** Generates static HTML snapshots for critical landing pages, achieving sub-second First Contentful Paint (FCP) and near-zero Largest Contentful Paint (LCP).
 * **AI Crawler Manifest (`tools/generate-llms.js`):** Generates an `llms.txt` document summarizing the application's clinical domain knowledge and routing structure for modern search engines and AI retrieval crawlers.
 
@@ -71,29 +74,29 @@ The application dynamically supports **175+ production routes** structured aroun
 
 ### Frontend (`apps/web`)
 
-| Technology | Purpose |
-| :--- | :--- |
-| **React 18.3** | Component-driven UI runtime |
-| **Vite 6** | ESM-based development server and production bundler |
-| **Tailwind CSS 3.4** | Utility-first design system with curated typography |
-| **Radix UI Primitives** | Accessible, unstyled UI components (Dialog, Accordion, Tooltip, Popover) |
-| **React Router DOM 7** | Client-side routing, route transitions, and code splitting |
-| **Framer Motion 11** | Declarative micro-interactions and scroll animations |
-| **React Hook Form + Zod** | Type-safe form state management and client-side validation |
-| **Lucide React** | Consistent, tree-shakable SVG iconography |
-| **React Helmet** | Dynamic `<head>` tag injection for page-level SEO |
+| Technology                      | Purpose                                                                  |
+| :------------------------------ | :----------------------------------------------------------------------- |
+| **React 18.3**            | Component-driven UI runtime                                              |
+| **Vite 6**                | ESM-based development server and production bundler                      |
+| **Tailwind CSS 3.4**      | Utility-first design system with curated typography                      |
+| **Radix UI Primitives**   | Accessible, unstyled UI components (Dialog, Accordion, Tooltip, Popover) |
+| **React Router DOM 7**    | Client-side routing, route transitions, and code splitting               |
+| **Framer Motion 11**      | Declarative micro-interactions and scroll animations                     |
+| **React Hook Form + Zod** | Type-safe form state management and client-side validation               |
+| **Lucide React**          | Consistent, tree-shakable SVG iconography                                |
+| **React Helmet**          | Dynamic `<head>` tag injection for page-level SEO                      |
 
 ### Backend (`apps/api`)
 
-| Technology | Purpose |
-| :--- | :--- |
-| **Node.js 20+** | JavaScript runtime with native environment variable parsing |
-| **Express.js 5** | REST API framework and production static asset pipeline |
-| **Helmet 8** | HTTP security headers (CSP, HSTS, XSS protection, Sniff protection) |
-| **Express Rate Limit 8**| IP-based rate limiting to prevent spam and DDoS attacks |
-| **Nodemailer 9** | Production SMTP transport for practice consultation requests |
-| **CORS** | Cross-Origin Resource Sharing control restricting API access |
-| **Morgan** | HTTP request logging |
+| Technology                     | Purpose                                                             |
+| :----------------------------- | :------------------------------------------------------------------ |
+| **Node.js 20+**          | JavaScript runtime with native environment variable parsing         |
+| **Express.js 5**         | REST API framework and production static asset pipeline             |
+| **Helmet 8**             | HTTP security headers (CSP, HSTS, XSS protection, Sniff protection) |
+| **Express Rate Limit 8** | IP-based rate limiting to prevent spam and DDoS attacks             |
+| **Nodemailer 9**         | Production SMTP transport for practice consultation requests        |
+| **CORS**                 | Cross-Origin Resource Sharing control restricting API access        |
+| **Morgan**               | HTTP request logging                                                |
 
 ---
 
@@ -141,10 +144,12 @@ Transmedex/
 ### Prerequisites
 
 Ensure the following tools are installed on your workstation:
+
 * **Node.js:** `v20.x` or later (LTS recommended)
 * **npm:** `v10.x` or later
 
 Verify your environment:
+
 ```bash
 node -v
 npm -v
@@ -211,6 +216,7 @@ npm run build
 ```
 
 This command performs the following automated steps:
+
 1. Generates the `llms.txt` crawler manifest (`node tools/generate-llms.js`).
 2. Bundles and minifies the React application into `dist/apps/web/`.
 3. Prerenders top-level routes into static HTML (`node tools/prerender.js`).
@@ -224,6 +230,7 @@ npm start
 ```
 
 The Express server will:
+
 * Bind to `process.env.PORT` (defaults to `3001`).
 * Mount REST API endpoints under `/hcgi/api/*`.
 * Serve pre-compressed static assets from `dist/apps/web/` with HTTP caching headers.
@@ -236,9 +243,11 @@ The Express server will:
 All backend endpoints are prefixed with `/hcgi/api`.
 
 ### 1. Health Check
+
 * **Endpoint:** `GET /hcgi/api/health`
 * **Description:** Verifies service availability.
 * **Response (200 OK):**
+
 ```json
 {
   "status": "ok",
@@ -248,10 +257,12 @@ All backend endpoints are prefixed with `/hcgi/api`.
 ```
 
 ### 2. Contact & Consultation Request
+
 * **Endpoint:** `POST /hcgi/api/contact`
 * **Description:** Ingests practice inquiries, runs validation, and forwards details to the internal admissions team via SMTP.
 * **Rate Limit:** 10 requests per 15 minutes per IP address.
 * **Request Body:**
+
 ```json
 {
   "name": "Dr. Sarah Jenkins",
@@ -263,14 +274,18 @@ All backend endpoints are prefixed with `/hcgi/api`.
   "message": "Interested in end-to-end denial management and EHR transition audit."
 }
 ```
+
 * **Response (200 OK):**
+
 ```json
 {
   "success": true,
   "message": "Thank you for reaching out. A TransMedex billing consultant will contact you shortly."
 }
 ```
+
 * **Error Response (400 Bad Request):**
+
 ```json
 {
   "success": false,
@@ -308,14 +323,15 @@ TransMedex incorporates an enterprise SEO framework managed via [seoConfig.js](f
 
 The following commands can be executed from the root directory:
 
-| Command | Action |
-| :--- | :--- |
-| `npm run dev` | Starts frontend (port 3000) and backend (port 3001) concurrently |
-| `npm run build` | Builds the frontend bundle and runs prerendering scripts |
-| `npm start` | Launches the backend production server to serve API and web bundle |
-| `npm run lint` | Runs ESLint across both `apps/web` and `apps/api` |
+| Command           | Action                                                             |
+| :---------------- | :----------------------------------------------------------------- |
+| `npm run dev`   | Starts frontend (port 3000) and backend (port 3001) concurrently   |
+| `npm run build` | Builds the frontend bundle and runs prerendering scripts           |
+| `npm start`     | Launches the backend production server to serve API and web bundle |
+| `npm run lint`  | Runs ESLint across both `apps/web` and `apps/api`              |
 
 To target a specific workspace directly:
+
 ```bash
 # Frontend only
 npm run dev --prefix apps/web
@@ -330,4 +346,4 @@ npm run start --prefix apps/api
 
 ## License
 
-This project is proprietary software belonging to TransMedex. All rights reserved. Unauthorized copying, modification, distribution, or deployment of this software without explicit permission is strictly prohibited.
+This project is proprietary software belonging to TransMedex. All rights reserved. Unauthorized copying, modification, distribution, or deployment of this software without explicit permission is strictly prohibited
