@@ -1,5 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from '@/components/ui/sonner';
 import ScrollToTop from '@/components/ScrollToTop.jsx';
 import SEOHead from '@/components/SEOHead.jsx';
@@ -146,6 +148,8 @@ function App() {
       </Routes>
       </Suspense>
       <Toaster position="bottom-right" />
+      <SpeedInsights />
+      <Analytics />
     </Router>
   );
 }

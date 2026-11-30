@@ -198,6 +198,7 @@ ${routes.map(route => `  <url>
 
 async function syncToRootDist() {
   const rootDist = path.resolve(__dirname, '../../../dist');
+  const appDist = path.resolve(__dirname, '../dist');
   const webDist = path.resolve(__dirname, '../../../dist/apps/web');
 
   if (fs.existsSync(webDist)) {
@@ -206,12 +207,12 @@ async function syncToRootDist() {
       for (const item of items) {
         if (item === 'apps') continue;
         const src = path.join(webDist, item);
-        const dest = path.join(rootDist, item);
-        fs.cpSync(src, dest, { recursive: true, force: true });
+        fs.cpSync(src, path.join(rootDist, item), { recursive: true, force: true });
+        fs.cpSync(src, path.join(appDist, item), { recursive: true, force: true });
       }
-      console.log('✓ Synchronized build files directly to root dist/ directory');
+      console.log('✓ Synchronized build files to root dist/ and apps/web/dist/');
     } catch (err) {
-      console.warn('Notice: could not mirror to root dist:', err.message);
+      console.warn('Notice: could not mirror build output:', err.message);
     }
   }
 }
