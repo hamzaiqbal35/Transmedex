@@ -50,14 +50,20 @@ process.on('SIGTERM', async () => {
 	process.exit(0);
 });
 
-// Configure Helmet with Content Security Policy permitting Google Analytics, Fonts, and Media
+// Configure Helmet with strict Content Security Policy permitting Google Analytics, Fonts, and Media
+const isProd = process.env.NODE_ENV === 'production';
 const cspDirectives = {
 	defaultSrc: ["'self'"],
-	scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://www.googletagmanager.com", "https://www.google-analytics.com"],
+	scriptSrc: isProd
+		? ["'self'", "https://www.googletagmanager.com", "https://www.google-analytics.com"]
+		: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://www.googletagmanager.com", "https://www.google-analytics.com"],
 	styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
 	fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
-	imgSrc: ["'self'", 'data:', 'https:', 'http:'],
-	connectSrc: ["'self'", "https://www.google-analytics.com", "https://analytics.google.com", "https://*.googletagmanager.com", 'http://localhost:3000', 'ws://localhost:3000'],
+	imgSrc: ["'self'", 'data:', 'https://images.unsplash.com', 'https://images.pexels.com', 'https://upload.wikimedia.org', 'https://www.google-analytics.com', 'https://www.googletagmanager.com'],
+	connectSrc: isProd
+		? ["'self'", "https://www.google-analytics.com", "https://analytics.google.com", "https://region1.google-analytics.com", "https://*.googletagmanager.com"]
+		: ["'self'", "https://www.google-analytics.com", "https://analytics.google.com", "https://*.googletagmanager.com", 'http://localhost:3000', 'ws://localhost:3000'],
+	objectSrc: ["'none'"],
 	frameAncestors: ["'none'"],
 	baseUri: ["'self'"],
 	formAction: ["'self'"],
@@ -69,14 +75,17 @@ app.use(helmet({
 	contentSecurityPolicy: {
 		directives: cspDirectives,
 	},
+	frameguard: { action: 'deny' },
+	referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
 	crossOriginOpenerPolicy: { policy: 'same-origin' },
 	crossOriginResourcePolicy: { policy: 'same-site' },
 }));
 
-// HSTS in production
+// Permissions-Policy & HSTS in production
 app.use((req, res, next) => {
-	if (process.env.NODE_ENV === 'production') {
-		res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+	res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+	if (isProd) {
+		res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
 	}
 	next();
 });
