@@ -1,6 +1,6 @@
 # TransMedex
 
-A modern, full-stack web platform for medical billing, certified coding, practice management, and Revenue Cycle Management (RCM) services across the United States.
+A full-stack healthcare Revenue Cycle Management (RCM), medical billing, and certified coding web platform serving practices across all 50 US states.
 
 ---
 
@@ -8,6 +8,7 @@ A modern, full-stack web platform for medical billing, certified coding, practic
 
 - [Architectural Overview](#architectural-overview)
 - [Core Platform Capabilities](#core-platform-capabilities)
+- [Design System & UX Architecture](#design-system--ux-architecture)
 - [Technology Stack](#technology-stack)
 - [Repository Structure](#repository-structure)
 - [Getting Started](#getting-started)
@@ -15,10 +16,10 @@ A modern, full-stack web platform for medical billing, certified coding, practic
   - [Installation](#installation)
   - [Environment Configuration](#environment-configuration)
   - [Local Development](#local-development)
-- [Production Build &amp; Deployment](#production-build--deployment)
+- [Production Build & Deployment](#production-build--deployment)
 - [API Reference](#api-reference)
-- [SEO &amp; Metadata Architecture](#seo--metadata-architecture)
-- [Security &amp; Performance Engineering](#security--performance-engineering)
+- [SEO & Metadata Architecture](#seo--metadata-architecture)
+- [Security & Performance Engineering](#security--performance-engineering)
 - [Scripts Reference](#scripts-reference)
 - [License](#license)
 
@@ -26,12 +27,12 @@ A modern, full-stack web platform for medical billing, certified coding, practic
 
 ## Architectural Overview
 
-TransMedex is engineered as a high-performance monorepo utilizing npm workspaces. The architecture decouples client-side presentation from backend business logic while allowing unified dependency management, streamlined builds, and shared tooling:
+TransMedex is structured as an npm-workspaces monorepo decoupling the React client application from the Express API microservice:
 
-* **Client Application (`apps/web`):** A single-page application (SPA) built with React 18, Vite, Tailwind CSS, and Radix UI. It implements automated Schema.org structured data, dynamic OpenGraph/Twitter social cards, and build-time prerendering for optimal Core Web Vitals and search engine indexation.
-* **API Service (`apps/api`):** An Express.js microservice responsible for request validation, contact inquiry ingestion, transactional email dispatch via SMTP (Nodemailer), security header enforcement, and serving static production builds.
+- **Client Application (`apps/web`):** React 18 + Vite 7 SPA styled with Tailwind CSS and Radix UI primitives. Features shared architectural layouts (`EMRPageLayout`, `ServicePageLayout`, `SpecialtyPageLayout`, `StatePageTemplate`, `WhoWeServeTemplate`), Schema.org JSON-LD injection, smooth inertia scrolling, and fixed enterprise navigation.
+- **API Service (`apps/api`):** Express 5 backend responsible for practice consultation ingestion (`/hcgi/api/contact`), request validation, rate limiting, transactional SMTP dispatch via Nodemailer, and hardened Helmet HTTP security headers.
 
-```
+```text
                               ┌─────────────────────────────────┐
                               │       TransMedex Monorepo       │
                               └────────────────┬────────────────┘
@@ -41,10 +42,10 @@ TransMedex is engineered as a high-performance monorepo utilizing npm workspaces
         ┌───────────────────────────┐                     ┌───────────────────────────┐
         │   apps/web (Frontend)     │                     │    apps/api (Backend)     │
         ├───────────────────────────┤                     ├───────────────────────────┤
-        │ • React 18 + Vite         │                     │ • Node.js + Express 5     │
+        │ • React 18 + Vite 7       │                     │ • Node.js 20+ + Express 5 │
         │ • Tailwind CSS + Radix UI │                     │ • Security (Helmet, CORS) │
-        │ • 175+ Healthcare Routes  │  REST Inquiries     │ • Rate Limiting           │
-        │ • Prerendering Engine     │ ──────────────────> │ • SMTP Service            │
+        │ • 170+ Healthcare Routes  │  REST Inquiries     │ • Rate Limiting           │
+        │ • Smooth Scroll & Fixed   │ ──────────────────> │ • SMTP Service            │
         │ • JSON-LD Schema Generator│   /hcgi/api/contact │ • Static File Server      │
         └───────────────────────────┘                     └───────────────────────────┘
 ```
@@ -53,20 +54,22 @@ TransMedex is engineered as a high-performance monorepo utilizing npm workspaces
 
 ## Core Platform Capabilities
 
-### 1. Comprehensive Healthcare Route Coverage
+- **All 50 US States Coverage (`/states`, `/states/[state]`):** Localized billing compliance, payer rules, and dedicated regional photography across featured states (`Texas`, `California`, `Florida`, `New York`, `New Jersey`, `Delaware`, `Pennsylvania`, `Nevada`) and state directories.
+- **33+ EHR & PM Integrations (`/emr`, `/emr/[platform]`):** Searchable and filterable platform directory with deep-integration pages for `Epic`, `athenahealth`, `AdvancedMD`, `ICANotes`, `NextGen`, and `CareCloud`.
+- **Billing & RCM Services (`/services/[slug]`):** Dedicated workflows for Medical Billing, Revenue Cycle Management, Medical Coding, Laboratory Billing, Medical Billing Audits, Clearinghouse Services, MIPS Consulting, Eligibility Verification, and Healthcare SEO.
+- **Medical Specialties (`/specialties/[slug]`):** Tailored CPT/ICD-10 challenges, coding accuracy guarantees, and clinical workflows across 75+ specialties.
+- **Knowledge Base & Case Studies (`/resources/blog`, `/resources/case-studies`):** Filterable billing/coding guides and measured outcomes.
 
-The application dynamically supports **175+ production routes** structured around primary healthcare buyer personas:
+---
 
-* **All 50 US States:** Tailored local billing compliance, Medicaid regulations, regional carrier guidelines, and state-specific billing considerations (`/states/[state-name]`).
-* **33 Major EHR / EMR Integrations:** Dedicated workflows for Epic Systems, Cerner (Oracle Health), AthenaHealth, eClinicalWorks, Kareo, NextGen, Allscripts, AdvancedMD, CareCloud, WebPT, and more (`/emr/[ehr-slug]`).
-* **16 Core Billing & RCM Services:** In-depth landing pages covering Revenue Cycle Management (RCM), Denial Management, Medical Coding, Chart Auditing, Account Receivables (A/R) Recovery, MIPS & MACRA Consulting, Credentialing, and Patient Billing (`/services/[service-slug]`).
-* **21 Clinical Specialties:** Specialized billing guidelines for Cardiology, Urology, Behavioral Health, Laboratory & Pathology, Orthopedics, Pediatrics, Radiology, Oncology, Dermatology, and Surgery (`/specialties/[specialty-slug]`).
-* **Healthcare Knowledge Base:** Medical coding updates, reimbursement news, and payer policy analyses (`/blog`).
+## Design System & UX Architecture
 
-### 2. High-Performance Build Pipeline
-
-* **Build-Time Prerendering (`tools/prerender.js`):** Generates static HTML snapshots for critical landing pages, achieving sub-second First Contentful Paint (FCP) and near-zero Largest Contentful Paint (LCP).
-* **AI Crawler Manifest (`tools/generate-llms.js`):** Generates an `llms.txt` document summarizing the application's clinical domain knowledge and routing structure for modern search engines and AI retrieval crawlers.
+- **60 / 30 / 10 Color Palette:**
+  - **60% Neutral Canvas:** `#FAF9F6` warm ivory ground, `#FFFFFF` editorial cards, `#F1F3EF` warm stone contrast sections, `#E2E5E0` hairline borders.
+  - **30% Structural Navy:** `#0B1F2E` primary slate-navy sections, hero panels, and footer (`#132B3D` elevated cards).
+  - **10% Crisp Accent:** `#0284C7` (`#38BDF8` on dark surfaces) paired with `#059669` verified compliance indicators.
+- **Typography:** `Fraunces` display headings (`h1`/`h2`), `Plus Jakarta Sans` UI/body text, and `JetBrains Mono` (`tabular-nums`) for RCM metrics and CPT code ranges.
+- **Navigation & Scrolling:** Fixed two-tier top header (`Header.jsx`) with active route bars and keyboard-accessible mega-menus paired with smooth wheel/anchor scrolling (`ScrollToTop.jsx`) honoring `prefers-reduced-motion`.
 
 ---
 
@@ -74,29 +77,28 @@ The application dynamically supports **175+ production routes** structured aroun
 
 ### Frontend (`apps/web`)
 
-| Technology                      | Purpose                                                                  |
-| :------------------------------ | :----------------------------------------------------------------------- |
-| **React 18.3**            | Component-driven UI runtime                                              |
-| **Vite 6**                | ESM-based development server and production bundler                      |
-| **Tailwind CSS 3.4**      | Utility-first design system with curated typography                      |
-| **Radix UI Primitives**   | Accessible, unstyled UI components (Dialog, Accordion, Tooltip, Popover) |
-| **React Router DOM 7**    | Client-side routing, route transitions, and code splitting               |
-| **Framer Motion 11**      | Declarative micro-interactions and scroll animations                     |
-| **React Hook Form + Zod** | Type-safe form state management and client-side validation               |
-| **Lucide React**          | Consistent, tree-shakable SVG iconography                                |
-| **React Helmet**          | Dynamic `<head>` tag injection for page-level SEO                      |
+| Technology | Purpose |
+| :--- | :--- |
+| **React 18.3** | Component-driven UI runtime |
+| **Vite 7.3** | ESM development server and production bundler |
+| **Tailwind CSS 3.4** | Design-token utility framework |
+| **Radix UI Primitives** | Accessible headless dialogs, accordions, sheets, and menus |
+| **React Router DOM 7** | Client-side routing and lazy chunk code-splitting |
+| **Framer Motion 11** | Declarative transitions |
+| **React Hook Form + Zod** | Validated contact & audit inquiry forms |
+| **Lucide React** | Crisp SVG icon system |
+| **React Helmet** | Dynamic `<head>` title, meta, canonical, and JSON-LD injection |
 
 ### Backend (`apps/api`)
 
-| Technology                     | Purpose                                                             |
-| :----------------------------- | :------------------------------------------------------------------ |
-| **Node.js 20+**          | JavaScript runtime with native environment variable parsing         |
-| **Express.js 5**         | REST API framework and production static asset pipeline             |
-| **Helmet 8**             | HTTP security headers (CSP, HSTS, XSS protection, Sniff protection) |
-| **Express Rate Limit 8** | IP-based rate limiting to prevent spam and DDoS attacks             |
-| **Nodemailer 9**         | Production SMTP transport for practice consultation requests        |
-| **CORS**                 | Cross-Origin Resource Sharing control restricting API access        |
-| **Morgan**               | HTTP request logging                                                |
+| Technology | Purpose |
+| :--- | :--- |
+| **Node.js 20+** | Server runtime |
+| **Express.js 5** | REST API and static asset server |
+| **Helmet 8** | CSP, HSTS, X-Frame-Options, Referrer-Policy, and sniff protection |
+| **Express Rate Limit 8** | IP throttling on API routes |
+| **Nodemailer 10** | SMTP delivery for inquiry forms |
+| **CORS & Morgan** | Origin control and structured HTTP request logging |
 
 ---
 
@@ -107,34 +109,37 @@ Transmedex/
 ├── apps/
 │   ├── api/
 │   │   ├── src/
-│   │   │   ├── middleware/        # Security, validation, and error-handling middleware
-│   │   │   ├── routes/            # Route definitions (/health, /contact, /seo)
-│   │   │   │   ├── contact.js     # Consultation lead handler & email dispatcher
-│   │   │   │   ├── health-check.js# Health check endpoint
-│   │   │   │   └── index.js       # Central router aggregation
-│   │   │   └── main.js            # Express server initialization and static serving
-│   │   ├── .env.example           # Example environment template for backend
-│   │   └── package.json           # API dependencies and run scripts
+│   │   │   ├── middleware/        # Security, validation, rate-limit, and error middleware
+│   │   │   ├── routes/            # /health and /contact route handlers
+│   │   │   └── main.js            # Express app setup and static asset server
+│   │   ├── .env.example           # Backend environment template
+│   │   └── package.json
 │   │
 │   └── web/
-│       ├── public/                # Static public assets (Favicon, WebP graphics, verification tokens)
+│       ├── public/
+│       │   ├── .well-known/       # RFC 9116 security.txt policy
+│       │   ├── blog/              # Blog cover WebP imagery
+│       │   ├── images/states/     # Regional landmark photography across US states/counties
+│       │   ├── clinic-reception.jpg
+│       │   ├── hero-image.webp
+│       │   ├── gtag-init.js       # Externalized analytics init (strict CSP)
+│       │   ├── robots.txt
+│       │   └── sitemap.xml
 │       ├── src/
-│       │   ├── components/        # Reusable UI elements (Navigation, Footer, SEOHead, Cards)
-│       │   ├── data/              # Core site datasets (seoConfig.js, blogData.js, specialties)
-│       │   ├── pages/             # Route views (HomePage, Services, EMR, States, BlogTemplate)
-│       │   ├── utils/             # SEO Analyzer, Schema.org generators, string helpers
-│       │   ├── App.jsx            # Application root routing and Suspense configuration
-│       │   ├── index.css          # Tailwind base layers, typography tokens, and custom utilities
-│       │   └── main.jsx           # React DOM hydration entrypoint
-│       ├── tools/                 # Build-time prerendering and LLM manifest generation scripts
-│       ├── index.html             # HTML5 template with critical CSS and Google Tag verification
-│       ├── package.json           # Web dependencies and build scripts
-│       ├── tailwind.config.js     # Tailwind design system configuration
-│       └── vite.config.js         # Vite bundler options and path aliases
+│       │   ├── components/        # Header, Footer, SEOHead, ScrollToTop, shared Layouts
+│       │   ├── data/              # seoConfig.js, blogData.js, caseStudiesData.js, testimonials
+│       │   ├── pages/             # Route views (Home, Services, EHR, States, Specialties, Blog)
+│       │   ├── App.jsx
+│       │   └── index.css
+│       ├── tools/                 # run-build.mjs, prerender.js, generate-llms.js
+│       ├── index.html
+│       ├── package.json
+│       └── vite.config.js
 │
-├── .gitignore                     # Git exclusions (node_modules, build outputs, local tools)
-├── package.json                   # Monorepo workspace configuration & concurrent runner
-└── README.md                      # Project documentation
+├── .gitignore
+├── package.json                   # Root npm workspace scripts
+├── vercel.json                    # Vercel build config, SPA rewrites & edge security headers
+└── README.md
 ```
 
 ---
@@ -143,21 +148,10 @@ Transmedex/
 
 ### Prerequisites
 
-Ensure the following tools are installed on your workstation:
-
-* **Node.js:** `v20.x` or later (LTS recommended)
-* **npm:** `v10.x` or later
-
-Verify your environment:
-
-```bash
-node -v
-npm -v
-```
+- **Node.js:** `v20.x` or later
+- **npm:** `v10.x` or later
 
 ### Installation
-
-Clone the repository and install all workspace dependencies from the root directory:
 
 ```bash
 git clone https://github.com/hamzaiqbal35/Transmedex.git
@@ -167,21 +161,13 @@ npm install
 
 ### Environment Configuration
 
-1. Create a `.env` file in `apps/api/`:
-
-```bash
-cp apps/api/.env.example apps/api/.env
-```
-
-2. Populate the required environment variables:
+Create `apps/api/.env` from `apps/api/.env.example`:
 
 ```ini
-# Server Configuration
 NODE_ENV=development
 PORT=3001
 CORS_ORIGIN=http://localhost:3000
 
-# SMTP Mail Server (Required for contact form inquiries)
 SMTP_HOST=smtp.your-mail-provider.com
 SMTP_PORT=465
 SMTP_USER=inquiries@transmedex.org
@@ -191,159 +177,90 @@ MAIL_TO=leads@transmedex.org
 
 ### Local Development
 
-Start both the React client (`localhost:3000`) and Express server (`localhost:3001`) simultaneously:
+Runs both the Vite frontend (`localhost:3000`) and Express API (`localhost:3001`) concurrently:
 
 ```bash
 npm run dev
 ```
 
-* **Frontend Web Application:** [http://localhost:3000](http://localhost:3000)
-* **Backend REST API:** [http://localhost:3001](http://localhost:3001)
-* **API Health Check:** [http://localhost:3001/hcgi/api/health](http://localhost:3001/hcgi/api/health)
+- **Frontend Web App:** [http://localhost:3000](http://localhost:3000)
+- **Backend API Health:** [http://localhost:3001/hcgi/api/health](http://localhost:3001/hcgi/api/health)
 
 ---
 
 ## Production Build & Deployment
 
-The monorepo is configured for unified deployment on platforms such as DigitalOcean, AWS EC2, Render, Heroku, or standard VPS instances.
-
-### 1. Building the Application
-
-Run the production build script from the root directory:
+### Building Locally
 
 ```bash
 npm run build
 ```
 
-This command performs the following automated steps:
+This executes [run-build.mjs](./apps/web/tools/run-build.mjs) across three steps:
+1. Generates `apps/web/public/llms.txt` (`generate-llms.js`).
+2. Builds the Vite production bundle into `dist/apps/web/`.
+3. Updates `sitemap.xml` and runs prerendering when outside CI/Vercel environments (`prerender.js`).
 
-1. Generates the `llms.txt` crawler manifest (`node tools/generate-llms.js`).
-2. Bundles and minifies the React application into `dist/apps/web/`.
-3. Prerenders top-level routes into static HTML (`node tools/prerender.js`).
+### Deploying to Vercel
 
-### 2. Starting in Production
+Vercel deployment is configured via [vercel.json](./vercel.json):
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist/apps/web`
+- **Security Headers & Rewrites:** Automatically attaches strict CSP, HSTS (`max-age=31536000; includeSubDomains; preload`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy` on all responses while rewriting SPA routes cleanly to `/index.html`.
 
-Launch the Express server:
+### Running with Express in Production
 
 ```bash
 npm start
 ```
 
-The Express server will:
-
-* Bind to `process.env.PORT` (defaults to `3001`).
-* Mount REST API endpoints under `/hcgi/api/*`.
-* Serve pre-compressed static assets from `dist/apps/web/` with HTTP caching headers.
-* Fall back to `index.html` for client-side React Router navigation on non-static routes.
+Serves both `/hcgi/api/*` endpoints and static assets from `dist/apps/web/`.
 
 ---
 
 ## API Reference
 
-All backend endpoints are prefixed with `/hcgi/api`.
+All backend endpoints are mounted under `/hcgi/api`.
 
-### 1. Health Check
+### `GET /hcgi/api/health`
+Returns server status and uptime (`200 OK`).
 
-* **Endpoint:** `GET /hcgi/api/health`
-* **Description:** Verifies service availability.
-* **Response (200 OK):**
-
-```json
-{
-  "status": "ok",
-  "uptime": 1284.52,
-  "timestamp": "2026-10-19T16:00:00.000Z"
-}
-```
-
-### 2. Contact & Consultation Request
-
-* **Endpoint:** `POST /hcgi/api/contact`
-* **Description:** Ingests practice inquiries, runs validation, and forwards details to the internal admissions team via SMTP.
-* **Rate Limit:** 10 requests per 15 minutes per IP address.
-* **Request Body:**
-
-```json
-{
-  "name": "Dr. Sarah Jenkins",
-  "email": "s.jenkins@metromedical.com",
-  "phone": "+1 (555) 234-5678",
-  "practiceName": "Metro Cardiology Group",
-  "specialty": "Cardiology",
-  "monthlyBillingVolume": "$100k - $250k",
-  "message": "Interested in end-to-end denial management and EHR transition audit."
-}
-```
-
-* **Response (200 OK):**
-
-```json
-{
-  "success": true,
-  "message": "Thank you for reaching out. A TransMedex billing consultant will contact you shortly."
-}
-```
-
-* **Error Response (400 Bad Request):**
-
-```json
-{
-  "success": false,
-  "errors": ["A valid email address is required."]
-}
-```
+### `POST /hcgi/api/contact`
+Validates practice consultation inquiries (`name`, `email`, `phone`, `practiceName`, `specialty`, `monthlyBillingVolume`, `message`, honeypot & timing checks), rate-limited to **10 requests per 15 minutes per IP**, and sends email via SMTP.
 
 ---
 
 ## SEO & Metadata Architecture
 
-TransMedex incorporates an enterprise SEO framework managed via [seoConfig.js](file:///c:/Projects/Transmedex-main/Transmedex-main/apps/web/src/data/seoConfig.js) and [SEOHead.jsx](file:///c:/Projects/Transmedex-main/Transmedex-main/apps/web/src/components/SEOHead.jsx):
+Managed through [seoConfig.js](./apps/web/src/data/seoConfig.js) and [SEOHead.jsx](./apps/web/src/components/SEOHead.jsx):
 
-1. **Title & Description Control:** Each route features customized metadata targeting high-intent medical billing search queries (e.g., `Revenue Cycle Management Services | Certified Medical Coders`).
-2. **Canonical Links:** Explicit `<link rel="canonical">` elements on every page ensure index consolidation and prevent duplicate content issues across URL parameters.
-3. **Structured Data (Schema.org JSON-LD):**
-   * `MedicalBusiness`: Injects official practice organization schema, geographic coordinates, service areas, and contact points.
-   * `WebPage` & `Article`: Applied across clinical specialty guides and educational publications to facilitate rich Google search snippets.
-4. **Social Sharing Metadata:** Complete Open Graph (`og:*`) and Twitter Card (`twitter:*`) tag generation with curated high-resolution WebP previews.
-5. **Analytics & Verification:** Embedded Google Site Verification tokens and Google Tag Manager (`G-R1E0TFS2WH`) configured to execute on production environments.
+1. Unique per-route `<title>`, `<meta name="description">`, and `<link rel="canonical">` tags across all 170+ routes.
+2. Open Graph (`og:*`), Twitter Card tags, and Schema.org JSON-LD (`MedicalBusiness`, `WebPage`, `Article`).
+3. Crawl directives via [robots.txt](./apps/web/public/robots.txt) and auto-synced [sitemap.xml](./apps/web/public/sitemap.xml).
+4. Analytics configured via externalized [gtag-init.js](./apps/web/public/gtag-init.js) (`G-8867X3YRQ5`).
 
 ---
 
 ## Security & Performance Engineering
 
-* **Content Security Policy (CSP):** Managed via `helmet` to restrict unauthorized script execution and asset origins.
-* **HTTP Security Headers:** Implements `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, and strict Referrer Policies.
-* **Rate Limiting:** Prevents form brute-forcing and endpoint abuse using `express-rate-limit`.
-* **Zero Layout Shift (CLS):** Images are served in modern `.webp` formats with explicit aspect-ratio constraints. Critical hero assets are preloaded via `<link rel="preload">`.
-* **Clean Git Tree:** Node modules and internal authoring tools are excluded from the repository via [.gitignore](file:///c:/Projects/Transmedex-main/Transmedex-main/.gitignore) to maintain a lean, secure codebase.
+- **Strict Content Security Policy (CSP):** Prohibits `'unsafe-inline'` and `'unsafe-eval'` in `script-src`, blocks `object-src` (`'none'`) and framing (`frame-ancestors 'none'`), and enforces `upgrade-insecure-requests`.
+- **Defensive HTTP Headers:** Sets `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, and `Permissions-Policy`.
+- **RFC 9116 Disclosure:** Security contact metadata served at `/.well-known/security.txt`.
+- **Asset Hygiene:** Local WebP/JPEG regional and clinical media paired with `Express` rate limiting and sanitized error handling.
 
 ---
 
 ## Scripts Reference
 
-The following commands can be executed from the root directory:
-
-| Command           | Action                                                             |
-| :---------------- | :----------------------------------------------------------------- |
-| `npm run dev`   | Starts frontend (port 3000) and backend (port 3001) concurrently   |
-| `npm run build` | Builds the frontend bundle and runs prerendering scripts           |
-| `npm start`     | Launches the backend production server to serve API and web bundle |
-| `npm run lint`  | Runs ESLint across both `apps/web` and `apps/api`              |
-
-To target a specific workspace directly:
-
-```bash
-# Frontend only
-npm run dev --prefix apps/web
-npm run build --prefix apps/web
-
-# Backend only
-npm run dev --prefix apps/api
-npm run start --prefix apps/api
-```
+| Command | Action |
+| :--- | :--- |
+| `npm run dev` | Starts `apps/web` (`:3000`) and `apps/api` (`:3001`) concurrently |
+| `npm run build` | Builds frontend bundle into `dist/apps/web/` and generates sitemap/llms |
+| `npm start` | Starts Express server serving `/hcgi/api/*` and `dist/apps/web/` |
+| `npm run lint` | Runs ESLint across both `apps/web` and `apps/api` |
 
 ---
 
 ## License
 
-This project is proprietary software belonging to TransMedex. All rights reserved. Unauthorized copying, modification, distribution, or deployment of this software without explicit permission is strictly prohibited
+Proprietary software belonging to TransMedex. All rights reserved.

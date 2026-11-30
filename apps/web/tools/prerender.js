@@ -64,8 +64,13 @@ async function startServer() {
 }
 
 async function prerender() {
-  if (process.env.SKIP_PRERENDER === 'true' || process.env.SKIP_PRERENDER === '1') {
-    console.log('SKIP_PRERENDER is set, skipping prerender process.');
+  if (
+    process.env.SKIP_PRERENDER === 'true' ||
+    process.env.SKIP_PRERENDER === '1' ||
+    process.env.VERCEL === '1' ||
+    process.env.CI === 'true'
+  ) {
+    console.log('Skipping headless Puppeteer prerender in CI/Vercel environment.');
     return;
   }
 
