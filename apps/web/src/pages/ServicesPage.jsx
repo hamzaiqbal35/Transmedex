@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -6,17 +6,15 @@ import {
   ShieldCheck,
   TrendingUp,
   ClipboardCheck,
-  Shield,
   Zap,
   BarChart3,
   RefreshCw,
   FileText,
-  Users,
   Lock,
   Search,
   Settings,
+  Phone,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 
@@ -24,150 +22,137 @@ const mainServices = [
   {
     id: 'medical-billing',
     title: 'Medical Billing Services',
-    description: 'Expert patient billers offer the most complete medical billing services that entail handling check-in/out, claims, payments, and denials for health care providers.',
+    description: 'Complete patient billing operations covering check-in/out, claims, payment posting, and denials for healthcare providers.',
     icon: ClipboardCheck,
     link: '/services/medical-billing',
-    features: ['Patient registration', 'Charge capture', 'Claim submission', 'Payment posting']
+    features: ['Patient registration', 'Charge capture', 'Claim submission', 'Payment posting'],
   },
   {
     id: 'medical-coding',
     title: 'Medical Coding',
-    description: 'Clinical coding officers translate patient services into ICD-10 and CPT codes and generate a clean "super-bill" for the biller to submit to the insurance payer.',
+    description: 'Certified clinical coders translate encounters into accurate ICD-10 and CPT codes with super-bill audit review.',
     icon: ShieldCheck,
     link: '/services/medical-coding',
-    features: ['ICD-10 coding', 'CPT coding', 'Super-bill generation', 'Compliance']
+    features: ['ICD-10 coding', 'CPT coding', 'Super-bill generation', 'Compliance review'],
   },
   {
     id: 'rcm',
     title: 'Revenue Cycle Management (RCM)',
-    description: 'Revenue cycle management services are specialty-specific, which means a physician\'s bespoke demands are met by a dedicated medical biller.',
+    description: 'Specialty-specific revenue cycle management led by a dedicated medical biller assigned to your practice.',
     icon: TrendingUp,
     link: '/services/rcm',
-    features: ['Full cycle management', 'Denial management', 'AR recovery', 'Reporting']
+    features: ['Full cycle management', 'Denial management', 'A/R recovery', 'Monthly reporting'],
   },
-
   {
     id: 'clearinghouse',
     title: 'Clearinghouse Services',
-    description: 'Secure electronic claim submission and validation services ensuring HIPAA compliance and faster processing.',
+    description: 'Secure electronic claim submission and real-time validation ensuring HIPAA compliance and faster turnaround.',
     icon: Zap,
     link: '/services/clearinghouse',
-    features: ['Electronic submission', 'Claim validation', 'HIPAA compliance', '24/7 support']
+    features: ['Electronic submission', 'Claim scrubbing', 'HIPAA compliance', '24/7 monitoring'],
   },
   {
     id: 'medical-audit',
     title: 'Medical Audit Services',
-    description: 'Comprehensive billing and coding audits to identify compliance issues and revenue optimization opportunities.',
+    description: 'Comprehensive billing and coding audits to surface compliance gaps and recover underpaid or missed revenue.',
     icon: BarChart3,
     link: '/services/medical-audit',
-    features: ['Chart audits', 'Compliance review', 'Risk assessment', 'Recommendations']
+    features: ['Chart audits', 'Compliance review', 'Risk assessment', 'Actionable findings'],
   },
   {
     id: 'denial-management',
     title: 'Denial Management',
-    description: 'Expert analysis and resolution of claim denials with targeted appeals to maximize reimbursement.',
+    description: 'Root-cause analysis of claim rejections with structured payer appeals to maximize net reimbursement.',
     icon: RefreshCw,
     link: '/services/medical-audit',
-    features: ['Denial analysis', 'Appeals management', 'Resubmission', 'Recovery']
+    features: ['Denial analysis', 'Appeals management', 'Resubmission', 'Underpayment recovery'],
   },
   {
     id: 'healthcare-seo',
     title: 'Healthcare SEO Services',
-    description: 'Digital marketing solutions to help healthcare providers reach more patients and grow their practice online.',
+    description: 'Search visibility and local patient acquisition strategies built specifically for clinics and specialty groups.',
     icon: Search,
     link: '/services/healthcare-seo',
-    features: ['SEO optimization', 'Content strategy', 'Digital presence', 'Analytics']
+    features: ['Local SEO', 'Clinical content strategy', 'Digital presence', 'Conversion tracking'],
   },
 ];
 
 const additionalServices = [
   {
     title: 'MIPS Consulting',
-    description: 'Help your practice succeed in Merit-based Incentive Payment System (MIPS) performance tracking.',
+    description: 'Structured Merit-based Incentive Payment System (MIPS) quality reporting and scoring guidance.',
     icon: Settings,
+    link: '/services/mips-consulting',
   },
   {
     title: 'Eligibility Verification',
-    description: 'Real-time insurance eligibility checking to prevent billing errors and improve collections.',
+    description: 'Real-time benefits verification before the visit to eliminate coverage-related rejections.',
     icon: Search,
+    link: '/services/eligibility-verification',
   },
   {
     title: 'Patient Billing',
-    description: 'Professional patient statement generation and payment processing for better collections.',
+    description: 'Clear patient statement generation, portal billing, and transparent balance resolution.',
     icon: FileText,
+    link: '/services/medical-billing',
   },
   {
     title: 'Compliance Support',
-    description: 'Ongoing compliance monitoring and support to ensure your practice meets all regulations.',
+    description: 'Ongoing internal audits aligned with HIPAA, ISO 27001, and federal payer rules.',
     icon: Lock,
+    link: '/services/medical-audit',
   },
 ];
 
 const benefits = [
-  { title: 'Increased Revenue', description: 'Up to 30% average revenue increase through optimized billing.' },
-  { title: 'Reduced Denials', description: 'Clean claim rates above 99% with advanced validation.' },
-  { title: 'Time Savings', description: 'Focus on patient care while we handle billing operations.' },
-  { title: 'Compliance', description: 'HIPAA and AAPC certified for maximum security and expertise.' },
-  { title: '24/7 Support', description: 'Round-the-clock support for your billing needs.' },
-  { title: 'Specialty Expertise', description: 'Dedicated teams for 75+ medical specialties.' },
+  { title: 'Increased Revenue', description: 'Up to 30% average revenue lift through cleaner submissions and active A/R follow-up.' },
+  { title: 'Reduced Denials', description: 'Clean claim rates above 98.9% backed by pre-submission payer edit scrubbing.' },
+  { title: 'Time Savings', description: 'Physicians and front-desk staff stay focused on patients while we handle billing.' },
+  { title: 'Certified Compliance', description: 'HIPAA, ISO 27001, and AAPC-certified teams protecting every patient record.' },
+  { title: 'Dedicated Support', description: 'Direct access to your assigned account manager and specialty billing pod.' },
+  { title: 'Specialty Depth', description: 'Tailored workflows across 75+ clinical specialties and 40+ EHR platforms.' },
 ];
 
 const processSteps = [
-  {
-    step: '1',
-    title: 'Initial Contact Us',
-    description: 'We understand your practice needs and current challenges.'
-  },
-  {
-    step: '2',
-    title: 'Customized Plan',
-    description: 'We create a tailored solution for your specific situation.'
-  },
-  {
-    step: '3',
-    title: 'Implementation',
-    description: 'Smooth transition with minimal disruption to your workflow.'
-  },
-  {
-    step: '4',
-    title: 'Monitoring & Support',
-    description: 'Continuous optimization and 24/7 support.'
-  },
+  { step: '01', title: 'Initial Consultation', description: 'We review your specialty mix, payer contracts, and current A/R bottlenecks.' },
+  { step: '02', title: 'Customized Plan', description: 'We map a tailored billing workflow inside your existing EHR platform.' },
+  { step: '03', title: 'Implementation', description: 'Smooth credentialing, rule setup, and onboarding with zero clinical downtime.' },
+  { step: '04', title: 'Monitoring & Reporting', description: 'Daily claim scrubbing, active denial appeals, and transparent monthly KPI reviews.' },
 ];
 
 function ServicesPage() {
-  const [selectedService, setSelectedService] = useState(null);
-
   return (
-    <div className="min-h-screen bg-[#f6f7ff] text-slate-950">
-      
+    <div className="min-h-screen bg-[#FAF9F6] text-[#0B1F2E]">
       <Header />
 
       <main>
-        {/* Hero Section */}
-        <section className="bg-[#f6f7ff] py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center space-y-6">
-              <div className="inline-block">
-                <div className="text-sm uppercase tracking-[0.35em] text-slate-500">Our Services</div>
-              </div>
-              <h1 className="text-4xl font-bold tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-6xl">
-                Complete Healthcare <span className="text-primary">Solutions</span> for Your Practice
-              </h1>
-              <p className="mx-auto max-w-3xl text-lg leading-8 text-slate-600">
-                From medical billing and coding to credentialing and revenue cycle management, we provide comprehensive healthcare services to help your practice thrive and grow.
-              </p>
+        {/* Hero */}
+        <section className="bg-[#FAF9F6] border-b border-[#E2E5E0] py-16 lg:py-24">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#0B1F2E] leading-[1.08]">
+              Complete healthcare billing solutions for your practice.
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#42525E]">
+              From eligibility verification and certified coding to full revenue cycle management, TransMedex helps medical practices collect faster with fewer denials.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+              <Link to="/contact" className="btn-primary-brand">
+                Schedule a Consultation <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/pricing" className="btn-secondary-brand">
+                View Pricing Plans
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* Main Services Grid */}
-        <section className="bg-white py-24">
+        {/* Core Services */}
+        <section className="bg-white py-16 sm:py-24 border-b border-[#E2E5E0]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950">Core Services</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-                Industry-leading solutions designed specifically for healthcare providers
+            <div className="max-w-2xl mb-12">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1F2E]">Core Services</h2>
+              <p className="mt-3 text-base sm:text-lg text-[#42525E]">
+                Focused billing, coding, and revenue cycle operations engineered for healthcare providers.
               </p>
             </div>
 
@@ -175,48 +160,39 @@ function ServicesPage() {
               {mainServices.map((service) => {
                 const IconComponent = service.icon;
                 return (
-                  <Link key={service.id} to={service.link}>
-                    <div className="h-full rounded-[1.75rem] border border-slate-200 bg-white p-8 hover:shadow-lg hover:border-primary/30 transition-all duration-300 flex flex-col">
-                      <div className="mb-4">
-                        <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center">
-                          <IconComponent className="h-7 w-7 text-primary" />
+                  <Link key={service.id} to={service.link} className="group editorial-card p-7 flex flex-col">
+                    <div className="mb-5 h-11 w-11 rounded-lg bg-[#0284C7]/10 text-[#0284C7] flex items-center justify-center group-hover:bg-[#0284C7] group-hover:text-white transition-colors">
+                      <IconComponent className="h-5 w-5" />
+                    </div>
+                    <h3 className="text-xl font-semibold text-[#0B1F2E] group-hover:text-[#0284C7] transition-colors mb-2.5">
+                      {service.title}
+                    </h3>
+                    <p className="text-[#42525E] text-sm leading-relaxed mb-5 flex-grow">{service.description}</p>
+                    <div className="grid grid-cols-2 gap-2 mb-6 pt-4 border-t border-[#E2E5E0]">
+                      {service.features.map((feature, idx) => (
+                        <div key={idx} className="flex items-center gap-2 text-xs text-[#42525E]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7] shrink-0" />
+                          <span>{feature}</span>
                         </div>
-                      </div>
-                      <h3 className="text-xl font-semibold text-slate-950 mb-2">{service.title}</h3>
-                      <p className="text-slate-600 text-sm mb-6 flex-grow">{service.description}</p>
-                      <div className="space-y-2 mb-6">
-                        {service.features.map((feature, idx) => (
-                          <div key={idx} className="flex items-center gap-2 text-xs text-slate-600">
-                            <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                            {feature}
-                          </div>
-                        ))}
-                      </div>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group">
-                        Learn More
-                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-1.5 text-[#0284C7] font-semibold text-sm">
+                      Learn more <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </Link>
                 );
               })}
             </div>
-
-            <div className="flex justify-center mt-12">
-              <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-3 rounded-full gradient-bg text-white font-semibold hover:shadow-lg transition-all">
-                Get Started Today <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
           </div>
         </section>
 
         {/* Additional Services */}
-        <section className="bg-slate-50 py-24">
+        <section className="bg-[#F1F3EF] py-16 sm:py-24 border-b border-[#E2E5E0]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950">Additional Services</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-                Specialized support services to enhance your operations
+            <div className="max-w-2xl mb-12">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1F2E]">Additional Services</h2>
+              <p className="mt-3 text-base sm:text-lg text-[#42525E]">
+                Targeted support modules that integrate cleanly into your existing billing operations.
               </p>
             </div>
 
@@ -224,41 +200,39 @@ function ServicesPage() {
               {additionalServices.map((service, idx) => {
                 const IconComponent = service.icon;
                 return (
-                  <div key={idx} className="rounded-[1.5rem] border border-slate-200 bg-white p-6 hover:shadow-lg transition-all">
-                    <div className="mb-4">
-                      <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <IconComponent className="h-6 w-6 text-primary" />
-                      </div>
+                  <Link key={idx} to={service.link} className="group editorial-card p-6 flex flex-col">
+                    <div className="mb-4 h-10 w-10 rounded-lg bg-[#FAF9F6] border border-[#E2E5E0] text-[#0284C7] flex items-center justify-center group-hover:bg-[#0284C7] group-hover:text-white transition-colors">
+                      <IconComponent className="h-5 w-5" />
                     </div>
-                    <h3 className="text-lg font-semibold text-slate-950 mb-2">{service.title}</h3>
-                    <p className="text-slate-600 text-sm">{service.description}</p>
-                  </div>
+                    <h3 className="text-lg font-semibold text-[#0B1F2E] group-hover:text-[#0284C7] transition-colors mb-2">
+                      {service.title}
+                    </h3>
+                    <p className="text-[#42525E] text-sm leading-relaxed">{service.description}</p>
+                  </Link>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* Benefits Section */}
-        <section className="bg-white py-24">
+        {/* Benefits */}
+        <section className="bg-white py-16 sm:py-24 border-b border-[#E2E5E0]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950">Why Choose TransMedex</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-                Proven benefits that make a real difference to your practice
+            <div className="max-w-2xl mb-12">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1F2E]">Why Choose TransMedex</h2>
+              <p className="mt-3 text-base sm:text-lg text-[#42525E]">
+                Measurable revenue improvements backed by certified coding and disciplined follow-up.
               </p>
             </div>
 
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {benefits.map((benefit, idx) => (
-                <div key={idx} className="rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-primary/5 to-white p-8">
-                  <div className="flex items-start gap-4">
-                    <div className="h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center mt-1 flex-shrink-0">
-                      <CheckCircle className="h-4 w-4 text-primary" />
-                    </div>
+                <div key={idx} className="rounded-xl border border-[#E2E5E0] bg-[#FAF9F6] p-7">
+                  <div className="flex items-start gap-3.5">
+                    <CheckCircle className="h-5 w-5 text-[#059669] mt-0.5 shrink-0" />
                     <div>
-                      <h3 className="text-lg font-semibold text-slate-950 mb-2">{benefit.title}</h3>
-                      <p className="text-slate-600 text-sm">{benefit.description}</p>
+                      <h3 className="text-lg font-semibold text-[#0B1F2E] mb-1.5">{benefit.title}</h3>
+                      <p className="text-[#42525E] text-sm leading-relaxed">{benefit.description}</p>
                     </div>
                   </div>
                 </div>
@@ -267,55 +241,50 @@ function ServicesPage() {
           </div>
         </section>
 
-        {/* Process Section */}
-        <section className="bg-slate-50 py-24">
+        {/* Process */}
+        <section className="bg-[#FAF9F6] py-16 sm:py-24 border-b border-[#E2E5E0]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950">Our Process</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-                How we partner with your practice to deliver results
+            <div className="max-w-2xl mb-12">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1F2E]">Our Onboarding Process</h2>
+              <p className="mt-3 text-base sm:text-lg text-[#42525E]">
+                A structured four-step transition designed to protect cash flow from day one.
               </p>
             </div>
 
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {processSteps.map((step, idx) => (
-                <div key={idx} className="relative">
-                  {idx < processSteps.length - 1 && (
-                    <div className="absolute top-12 -right-4 hidden lg:block">
-                      <div className="h-0.5 w-8 bg-primary/30" />
-                    </div>
-                  )}
-                  <div className="rounded-[1.5rem] border border-slate-200 bg-white p-6">
-                    <div className="mb-4">
-                      <div className="h-12 w-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold">
-                        {step.step}
-                      </div>
-                    </div>
-                    <h3 className="text-lg font-semibold text-slate-950 mb-2">{step.title}</h3>
-                    <p className="text-slate-600 text-sm">{step.description}</p>
-                  </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {processSteps.map((step) => (
+                <div key={step.step} className="editorial-card p-6">
+                  <span className="inline-block font-mono text-xs font-semibold text-[#0284C7] bg-[#0284C7]/10 px-2.5 py-1 rounded mb-4">
+                    STEP {step.step}
+                  </span>
+                  <h3 className="text-lg font-semibold text-[#0B1F2E] mb-2">{step.title}</h3>
+                  <p className="text-[#42525E] text-sm leading-relaxed">{step.description}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-white to-primary/5 py-20">
+        {/* CTA (30% Structural Navy) */}
+        <section className="bg-[#0B1F2E] py-16 sm:py-20 text-white">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950 mb-6">
-              Ready to Transform Your Practice?
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white mb-4">
+              Ready to streamline your revenue cycle?
             </h2>
-            <p className="text-lg leading-8 text-slate-600 mb-8">
-              Let our expert team help you optimize your revenue cycle and focus on patient care. Contact us today for a Contact Us.
+            <p className="text-base sm:text-lg leading-relaxed text-slate-300 mb-8">
+              Speak with our billing specialists for a complimentary practice audit and custom collection forecast.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full gradient-bg text-white font-semibold hover:shadow-lg transition-all">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link to="/contact" className="btn-primary-brand">
                 Contact Us <ArrowRight className="h-4 w-4" />
               </Link>
-              <button className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full border border-primary/30 text-primary font-semibold hover:bg-primary/5 transition-all">
-                Call +1 (609) 793-0400
-              </button>
+              <a
+                href="tel:+16097930400"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-transparent text-white font-semibold px-6 py-3 text-sm sm:text-base hover:bg-white/10 transition-colors tabular-nums"
+              >
+                <Phone className="h-4 w-4 text-[#38BDF8]" />
+                +1 (609) 793-0400
+              </a>
             </div>
           </div>
         </section>
@@ -327,4 +296,3 @@ function ServicesPage() {
 }
 
 export default ServicesPage;
-

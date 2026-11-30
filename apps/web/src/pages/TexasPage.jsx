@@ -10,19 +10,19 @@ function TexasPage() {
   ];
 
   const locations = [
-    { name: 'Andrews County', image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Aransas County', image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Bexar County', image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Tarrant County', image: 'https://images.unsplash.com/photo-1502740479091-635887520276?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Collin County', image: 'https://images.unsplash.com/photo-1518398046578-8cca57782e17?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Travis County', image: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Andrews County', image: '/images/states/tx-andrews.jpg' },
+    { name: 'Aransas County', image: '/images/states/tx-aransas.jpg' },
+    { name: 'Bexar County', image: '/images/states/tx-bexar.jpg' },
+    { name: 'Tarrant County', image: '/images/states/tx-tarrant.jpg' },
+    { name: 'Collin County', image: '/images/states/tx-collin.jpg' },
+    { name: 'Travis County', image: '/images/states/tx-travis.jpg' },
   ];
 
   return (
     <StatePageTemplate 
       stateName="Texas"
-      seoDescription="Expert medical billing services in Texas. AAPC-certified coders, AI-powered workflows, and compliance with Texas billing regulations."
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Texas.svg/960px-Flag_of_Texas.svg.png"
+      seoDescription="Expert medical billing services in Texas. AAPC-certified coders and strict compliance with Texas prompt-pay and payer regulations."
+      heroImage="/images/states/tx-hero.jpg"
       challenges={challenges}
       cities={locations}
       locationType="Counties"

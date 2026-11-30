@@ -1,7 +1,6 @@
-import React, { useMemo, useEffect } from 'react';
+import React, { useMemo, useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Share2, Bookmark, Twitter, Linkedin, Facebook } from 'lucide-react';
+import { ArrowLeft, Share2, Twitter, Linkedin, Facebook, FileSearch, Check } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import { blogPosts } from '@/data/blogData.js';
@@ -9,38 +8,44 @@ import { blogPosts } from '@/data/blogData.js';
 function BlogTemplate() {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const [copied, setCopied] = useState(false);
 
-  const post = useMemo(() => {
-    return blogPosts.find((p) => p.slug === slug);
-  }, [slug]);
+  const post = useMemo(() => blogPosts.find((p) => p.slug === slug), [slug]);
 
   const relatedPosts = useMemo(() => {
     if (!post) return [];
-    return blogPosts
-      .filter((p) => p.category === post.category && p.id !== post.id)
-      .slice(0, 3);
+    return blogPosts.filter((p) => p.category === post.category && p.id !== post.id).slice(0, 3);
   }, [post]);
 
-  // Scroll to top on mount or when slug changes
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
 
+  const handleCopy = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   if (!post) {
     return (
-      <div className="min-h-screen flex flex-col bg-slate-50">
+      <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0B1F2E]">
         <Header />
         <div className="flex-grow flex flex-col items-center justify-center p-6 text-center">
-          <div className="text-6xl mb-4">🔍</div>
-          <h1 className="text-3xl font-bold text-slate-800 mb-2">Article Not Found</h1>
-          <p className="text-slate-500 mb-8 max-w-md">
-            We couldn't find the article you were looking for. It might have been moved or deleted.
+          <div className="w-14 h-14 rounded-full bg-[#0284C7]/10 text-[#0284C7] flex items-center justify-center mb-4">
+            <FileSearch className="w-7 h-7" />
+          </div>
+          <h1 className="font-display text-3xl font-semibold text-[#0B1F2E] mb-2">Article Not Found</h1>
+          <p className="text-[#42525E] mb-8 max-w-md text-sm sm:text-base">
+            We could not find the article you were looking for. It may have been moved or renamed.
           </p>
           <button
             onClick={() => navigate('/resources/blog')}
-            className="px-6 py-3 rounded-xl bg-[#0da1df] text-white font-semibold hover:bg-sky-500 transition-all shadow-lg shadow-[#0da1df]/20 flex items-center gap-2"
+            className="btn-primary-brand"
           >
-            <ArrowLeft className="w-5 h-5" /> Back to Blog
+            <ArrowLeft className="w-4 h-4" /> Back to Blog
           </button>
         </div>
         <Footer />
@@ -48,109 +53,77 @@ function BlogTemplate() {
     );
   }
 
+  const shareUrl = encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '');
+  const shareTitle = encodeURIComponent(post.title);
+
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0B1F2E]">
       <Header />
 
-      <main className="flex-grow pt-24 pb-20">
-        {/* ── Hero Section ── */}
-        <section className="relative pt-12 pb-24 overflow-hidden">
-          {/* Subtle gradient background based on post color */}
-          <div 
-            className="absolute inset-0 opacity-[0.03] pointer-events-none"
-            style={{
-              background: `radial-gradient(circle at 50% 0%, ${post.color}, transparent 70%)`
-            }}
-          />
-          
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            {/* Back Button */}
-            <Link 
+      <main className="flex-grow pt-10 pb-20">
+        {/* Article Header */}
+        <section className="pb-10">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Link
               to="/resources/blog"
-              className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#0da1df] transition-colors mb-8 group"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#42525E] hover:text-[#0284C7] transition-colors mb-7"
             >
-              <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-[#0da1df]/10 transition-colors">
-                <ArrowLeft className="w-4 h-4" />
-              </div>
+              <ArrowLeft className="w-4 h-4" />
               Back to all articles
             </Link>
 
-            {/* Meta tags */}
-            <div className="flex items-center gap-3 mb-6">
-              <span 
-                className="px-3 py-1 rounded-full text-xs font-bold tracking-widest text-white shadow-sm"
-                style={{ backgroundColor: post.color }}
-              >
+            <div className="flex items-center gap-3 mb-5">
+              <span className="px-3 py-1 rounded bg-[#0B1F2E] text-xs font-semibold text-white">
                 {post.category}
               </span>
-              <span className="text-sm font-medium text-slate-400">
-                8 min read
-              </span>
+              <span className="text-sm font-medium text-[#42525E]">8 min read</span>
             </div>
 
-            {/* Title */}
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.15] mb-6 tracking-tight"
-            >
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0B1F2E] leading-[1.12] mb-5">
               {post.title}
-            </motion.h1>
+            </h1>
 
-            {/* Excerpt */}
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-xl text-slate-500 leading-relaxed max-w-3xl"
-            >
+            <p className="text-lg text-[#42525E] leading-relaxed max-w-3xl">
               {post.excerpt}
-            </motion.p>
+            </p>
           </div>
         </section>
 
-        {/* ── Featured Image ── */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 mb-16 relative z-20">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="w-full aspect-[21/9] rounded-3xl overflow-hidden shadow-2xl relative bg-slate-100 ring-1 ring-slate-900/5"
-          >
-            {/* Placeholder for real image */}
-            <div 
-              className="absolute inset-0"
-              style={{
-                background: `linear-gradient(135deg, ${post.color}22 0%, ${post.color}11 50%, #f1f5f9 100%)`
-              }}
-            />
-            {/* Glassmorphism pattern overlay */}
-            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-          </motion.div>
-        </div>
+        {/* Featured Image */}
+        {post.image && (
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <div className="w-full h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden border border-[#E2E5E0] bg-white">
+              <img
+                src={post.image}
+                alt={post.title}
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
+        )}
 
-        {/* ── Article Content & Sidebar ── */}
+        {/* Article Body & Sidebar */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-12">
-            
-            {/* Main Content */}
-            <article className="flex-1 max-w-3xl">
+            <article className="flex-1 max-w-3xl bg-white rounded-2xl border border-[#E2E5E0] p-6 sm:p-10">
               <style>{`
-                .blog-content p { margin-bottom: 1.25rem; color: #475569; line-height: 1.8; font-size: 1.0625rem; }
-                .blog-content p.lead { font-size: 1.25rem; color: #334155; font-weight: 300; line-height: 1.75; margin-bottom: 2.5rem; }
-                .blog-content h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #f1f5f9; }
-                .blog-content h3 { font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-top: 1.75rem; margin-bottom: 0.6rem; }
-                .blog-content ul, .blog-content ol { padding-left: 1.5rem; margin-bottom: 1.25rem; color: #475569; }
+                .blog-content p { margin-bottom: 1.25rem; color: #42525E; line-height: 1.8; font-size: 1.03rem; }
+                .blog-content p.lead { font-size: 1.18rem; color: #0B1F2E; font-weight: 500; line-height: 1.75; margin-bottom: 2rem; }
+                .blog-content h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.65rem; font-weight: 600; color: #0B1F2E; margin-top: 2.25rem; margin-bottom: 0.9rem; padding-bottom: 0.45rem; border-bottom: 1px solid #E2E5E0; }
+                .blog-content h3 { font-size: 1.15rem; font-weight: 600; color: #0B1F2E; margin-top: 1.6rem; margin-bottom: 0.55rem; }
+                .blog-content ul, .blog-content ol { padding-left: 1.5rem; margin-bottom: 1.25rem; color: #42525E; }
                 .blog-content ul { list-style-type: disc; }
                 .blog-content ol { list-style-type: decimal; }
-                .blog-content li { margin-bottom: 0.5rem; line-height: 1.75; }
-                .blog-content strong { color: #1e293b; font-weight: 700; }
-                .blog-content a { color: #0da1df; text-decoration: underline; }
-                .blog-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem; }
-                .blog-content th { background: #f8fafc; color: #0f172a; font-weight: 700; padding: 0.75rem 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; }
-                .blog-content td { padding: 0.65rem 1rem; border-bottom: 1px solid #e2e8f0; color: #475569; }
+                .blog-content li { margin-bottom: 0.45rem; line-height: 1.7; }
+                .blog-content strong { color: #0B1F2E; font-weight: 600; }
+                .blog-content a { color: #0284C7; text-decoration: underline; }
+                .blog-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.92rem; border: 1px solid #E2E5E0; }
+                .blog-content th { background: #F1F3EF; color: #0B1F2E; font-weight: 600; padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #E2E5E0; }
+                .blog-content td { padding: 0.65rem 1rem; border-bottom: 1px solid #E2E5E0; color: #42525E; }
                 .blog-content tr:last-child td { border-bottom: none; }
-                .blog-content .callout { background: #f8fafc; border-left: 4px solid ${post.color}; border-radius: 0.75rem; padding: 1.5rem 2rem; margin: 2rem 0; font-size: 1.1rem; font-style: italic; color: #334155; font-weight: 500; line-height: 1.7; }
+                .blog-content .callout { background: #FAF9F6; border: 1px solid #E2E5E0; border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin: 1.75rem 0; font-size: 1rem; color: #0B1F2E; font-weight: 500; line-height: 1.7; }
               `}</style>
               <div
                 className="blog-content"
@@ -158,91 +131,114 @@ function BlogTemplate() {
               />
             </article>
 
-            {/* Sidebar (Share & Sticky Meta) */}
             <aside className="w-full lg:w-64 shrink-0">
-              <div className="sticky top-32">
-                
-                {/* Author Info */}
-                <div className="mb-10 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-slate-200 border-2 border-white shadow-sm flex items-center justify-center text-slate-500 font-bold">
+              <div className="sticky top-24 space-y-8 bg-white rounded-2xl border border-[#E2E5E0] p-6">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-lg bg-[#0B1F2E] text-white flex items-center justify-center font-semibold text-sm">
                     TM
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900 text-sm">TransMedex Team</h4>
-                    <p className="text-xs text-slate-500">Revenue Cycle Experts</p>
+                    <h4 className="font-semibold text-[#0B1F2E] text-sm">TransMedex Team</h4>
+                    <p className="text-xs text-[#42525E]">Revenue Cycle Specialists</p>
                   </div>
                 </div>
 
-                {/* Share Actions */}
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Share this article</h4>
-                <div className="flex gap-2 mb-8">
-                  <button className="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-[#1DA1F2] hover:text-white hover:border-transparent transition-all">
-                    <Twitter className="w-4 h-4" />
-                  </button>
-                  <button className="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-[#0A66C2] hover:text-white hover:border-transparent transition-all">
-                    <Linkedin className="w-4 h-4" />
-                  </button>
-                  <button className="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-[#1877F2] hover:text-white hover:border-transparent transition-all">
-                    <Facebook className="w-4 h-4" />
-                  </button>
-                  <button className="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-all">
-                    <Share2 className="w-4 h-4" />
-                  </button>
+                <div className="pt-5 border-t border-[#E2E5E0]">
+                  <h4 className="text-xs font-semibold text-[#42525E] uppercase tracking-wider mb-3">Share article</h4>
+                  <div className="flex gap-2">
+                    <a
+                      href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Share on X"
+                      className="w-9 h-9 rounded-lg bg-[#FAF9F6] border border-[#E2E5E0] flex items-center justify-center text-[#42525E] hover:bg-[#0B1F2E] hover:text-white transition-colors"
+                    >
+                      <Twitter className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Share on LinkedIn"
+                      className="w-9 h-9 rounded-lg bg-[#FAF9F6] border border-[#E2E5E0] flex items-center justify-center text-[#42525E] hover:bg-[#0284C7] hover:text-white transition-colors"
+                    >
+                      <Linkedin className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Share on Facebook"
+                      className="w-9 h-9 rounded-lg bg-[#FAF9F6] border border-[#E2E5E0] flex items-center justify-center text-[#42525E] hover:bg-[#0284C7] hover:text-white transition-colors"
+                    >
+                      <Facebook className="w-4 h-4" />
+                    </a>
+                    <button
+                      onClick={handleCopy}
+                      aria-label="Copy article link"
+                      className="w-9 h-9 rounded-lg bg-[#FAF9F6] border border-[#E2E5E0] flex items-center justify-center text-[#42525E] hover:bg-[#0B1F2E] hover:text-white transition-colors"
+                    >
+                      {copied ? <Check className="w-4 h-4 text-[#059669]" /> : <Share2 className="w-4 h-4" />}
+                    </button>
+                  </div>
                 </div>
 
+                <div className="pt-5 border-t border-[#E2E5E0]">
+                  <p className="text-xs text-[#42525E] leading-relaxed mb-3">
+                    Need specialty billing support? Request a complimentary A/R audit.
+                  </p>
+                  <Link to="/contact" className="btn-primary-brand w-full py-2.5 text-xs">
+                    Contact Our Team
+                  </Link>
+                </div>
               </div>
             </aside>
           </div>
         </div>
 
-        {/* ── Related Articles ── */}
+        {/* Related Articles */}
         {relatedPosts.length > 0 && (
-          <section className="mt-24 pt-20 border-t border-slate-100 bg-slate-50/50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center justify-between mb-10">
-                <h3 className="text-2xl font-bold text-slate-900">More in {post.category}</h3>
-                <Link to="/resources/blog" className="text-sm font-bold text-[#0da1df] hover:text-sky-500 transition-colors">
-                  View all
+          <section className="mt-16 pt-14 border-t border-[#E2E5E0]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between mb-8">
+                <h3 className="font-display text-2xl font-semibold text-[#0B1F2E]">More in {post.category}</h3>
+                <Link to="/resources/blog" className="text-sm font-semibold text-[#0284C7] hover:text-[#0369A1]">
+                  View all articles
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {relatedPosts.map((related, i) => (
-                  <motion.div
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {relatedPosts.map((related) => (
+                  <Link
                     key={related.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
+                    to={`/resources/blog/${related.slug}`}
+                    className="group editorial-card overflow-hidden flex flex-col"
                   >
-                    <Link
-                      to={`/resources/blog/${related.slug}`}
-                      className="group flex flex-col h-full rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                    >
-                      <div className="relative h-40 overflow-hidden bg-slate-100 shrink-0">
-                        <div
-                          className="absolute inset-0"
-                          style={{
-                            background: `linear-gradient(135deg, ${related.color}22 0%, ${related.color}11 50%, #f1f5f9 100%)`
-                          }}
+                    <div className="h-36 overflow-hidden bg-[#F1F3EF] border-b border-[#E2E5E0]">
+                      {related.image && (
+                        <img
+                          src={related.image}
+                          alt={related.title}
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                          loading="lazy"
+                          decoding="async"
                         />
-                      </div>
-                      <div className="flex flex-col flex-1 p-5">
-                        <h4 className="text-[15px] font-bold text-slate-900 leading-snug mb-2 group-hover:text-[#0da1df] transition-colors line-clamp-2">
-                          {related.title}
-                        </h4>
-                        <p className="text-slate-500 text-sm leading-relaxed line-clamp-2">
-                          {related.excerpt}
-                        </p>
-                      </div>
-                    </Link>
-                  </motion.div>
+                      )}
+                    </div>
+                    <div className="p-5 flex-1">
+                      <h4 className="text-base font-semibold text-[#0B1F2E] leading-snug mb-2 group-hover:text-[#0284C7] transition-colors line-clamp-2">
+                        {related.title}
+                      </h4>
+                      <p className="text-[#42525E] text-sm leading-relaxed line-clamp-2">
+                        {related.excerpt}
+                      </p>
+                    </div>
+                  </Link>
                 ))}
               </div>
             </div>
           </section>
         )}
-
       </main>
 
       <Footer />

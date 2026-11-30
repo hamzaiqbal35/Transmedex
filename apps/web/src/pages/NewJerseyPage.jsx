@@ -10,19 +10,19 @@ function NewJerseyPage() {
   ];
 
   const locations = [
-    { name: 'Bergen County', image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Middlesex County', image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Essex County', image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Hudson County', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Monmouth County', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Ocean County', image: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Bergen County', image: '/images/states/nj-bergen.jpg' },
+    { name: 'Middlesex County', image: '/images/states/nj-middlesex.jpg' },
+    { name: 'Essex County', image: '/images/states/nj-essex.jpg' },
+    { name: 'Hudson County', image: '/images/states/nj-hudson.jpg' },
+    { name: 'Monmouth County', image: '/images/states/nj-monmouth.jpg' },
+    { name: 'Ocean County', image: '/images/states/nj-ocean.jpg' },
   ];
 
   return (
     <StatePageTemplate 
       stateName="New Jersey"
-      seoDescription="Expert medical billing services in New Jersey. AAPC-certified coders, PIP compliance, and AI-powered workflows."
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Atlantic_City_Boardwalk_view_south_from_Caesars_Atlantic_City_by_Silveira_Neto_June_24_2012.jpg/960px-Atlantic_City_Boardwalk_view_south_from_Caesars_Atlantic_City_by_Silveira_Neto_June_24_2012.jpg"
+      seoDescription="Expert medical billing services in New Jersey. AAPC-certified coders and strict NJ PIP & payer compliance."
+      heroImage="/images/states/nj-hero.jpg"
       challenges={challenges}
       cities={locations}
       locationType="Counties"

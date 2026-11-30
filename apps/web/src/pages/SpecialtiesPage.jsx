@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ArrowRight, CheckCircle } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import { Button } from '@/components/ui/button';
@@ -8,226 +8,214 @@ import { Button } from '@/components/ui/button';
 const specialties = [
   {
     name: 'Urology',
-    description: 'Patient-friendly procedural billing and device tracking.',
+    description: 'Patient-friendly procedural billing, cystoscopy modifiers, and device tracking.',
     image: '/urology-specialty.webp',
-    link: '/specialties/urology'
+    link: '/specialties/urology',
   },
   {
     name: 'Cardiology',
-    description: 'High-value cardiology claims with cath lab expertise.',
+    description: 'High-value cardiovascular claims with cath lab and diagnostic component expertise.',
     image: '/cardiology-specialty.webp',
-    link: '/specialties/cardiology'
+    link: '/specialties/cardiology',
   },
   {
     name: 'Orthopedics',
-    description: 'Surgical and rehab billing that keeps episodes aligned.',
+    description: 'Surgical, global-period, and rehab billing that keeps episodes aligned.',
     image: '/orthopedics-specialty.webp',
-    link: '/specialties/orthopedics'
+    link: '/specialties/orthopedics',
   },
   {
     name: 'Behavioral Health',
-    description: 'Telehealth and therapy claims handled with precision.',
+    description: 'Telehealth, session-timed therapy, and mental health parity claim accuracy.',
     image: '/behavioral-health-specialty.webp',
-    link: '/specialties/behavioral-health'
+    link: '/specialties/behavioral-health',
   },
   {
     name: 'Laboratory Billing',
-    description: 'Panel and specimen billing optimized for every lab.',
+    description: 'Panel, molecular diagnostic, and reference specimen billing optimized for every lab.',
     image: '/laboratory-billing-specialty.webp',
-    link: '/specialties/laboratory-billing'
+    link: '/specialties/laboratory-billing',
   },
   {
     name: 'Urgent Care',
-    description: 'Fast, accurate billing for high-volume urgent care visits.',
+    description: 'Fast, accurate coding and high-volume encounter submission for urgent care clinics.',
     image: 'https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&w=900',
-    link: '/specialties/urgent-care'
-  }
+    link: '/specialties/urgent-care',
+  },
 ];
 
 const features = [
   {
     title: 'Clear specialty workflows',
-    description: 'We map each specialty to its distinct billing rules and payer expectations.',
-    image: '/specialty-workflows.webp'
+    description: 'We map each clinical specialty to its distinct CPT rules, payer edits, and modifier expectations.',
+    image: '/specialty-workflows.webp',
   },
   {
     title: 'Visual claim intelligence',
-    description: 'Integrated reporting and analytics make claims easier to review and act on.',
-    image: 'https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=900'
+    description: 'Structured A/R aging and denial reporting make claim bottlenecks straightforward to act on.',
+    image: 'https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=900',
   },
   {
     title: 'Revenue optimization',
-    description: 'We reduce denials and increase collections with clean claim submission.',
-    image: 'https://images.pexels.com/photos/187041/pexels-photo-187041.jpeg?auto=compress&cs=tinysrgb&w=900'
-  }
+    description: 'Clean claim submission and persistent appeals accelerate cash flow across every payer.',
+    image: 'https://images.pexels.com/photos/187041/pexels-photo-187041.jpeg?auto=compress&cs=tinysrgb&w=900',
+  },
 ];
 
 export default function SpecialtiesPage() {
   return (
-    <div className="min-h-screen bg-[#f6f7ff] text-slate-950">
-      
+    <div className="min-h-screen bg-[#FAF9F6] text-[#0B1F2E]">
       <Header />
 
-      <main className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="rounded-[2rem] bg-white p-10 shadow-xl"
-          >
-            <div className="grid gap-10 xl:grid-cols-[1.2fr_0.8fr] items-center">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">Specialties</p>
-                <h1 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-slate-950">
-                  Specialty Billing That Looks as Professional as Your Practice
+      <main>
+        {/* Hero */}
+        <section className="bg-[#FAF9F6] border-b border-[#E2E5E0] py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-10 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-7">
+                <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#0B1F2E] leading-[1.08]">
+                  Specialty medical billing built for clinical complexity.
                 </h1>
-                <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                  We combine deep specialty expertise with a polished, image-forward presentation so your billing services stand out and convert more visitors.
+                <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#42525E]">
+                  Generic billing teams miss specialty-specific modifiers and payer rules. TransMedex assigns certified coders dedicated exclusively to your clinical discipline.
                 </p>
-                <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <Button asChild className="rounded-full px-8 py-4 bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/10">
-                    <Link to="/contact">Get Free Quote</Link>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Button asChild className="btn-primary-brand h-12 px-7">
+                    <Link to="/contact">Get Free Quote <ArrowRight className="h-4 w-4" /></Link>
                   </Button>
-                  <Button variant="outline" asChild className="rounded-full px-8 py-4 border-border text-slate-950 hover:bg-slate-100">
+                  <Button variant="outline" asChild className="btn-secondary-brand h-12 px-7">
                     <Link to="/pricing">Request Pricing</Link>
                   </Button>
                 </div>
               </div>
-              <div className="relative overflow-hidden rounded-[2rem] bg-slate-100 shadow-inner">
+              <div className="lg:col-span-5 overflow-hidden rounded-2xl border border-[#E2E5E0] bg-white shadow-sm">
                 <img
                   src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=1200&q=80"
-                  alt="Medical specialties"
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  alt="Medical specialties consultation"
+                  className="h-[280px] sm:h-[340px] w-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
-          </motion.section>
+          </div>
+        </section>
 
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="rounded-[2rem] bg-white p-10 shadow-xl"
-          >
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">Specialty-Focused Billing Services</p>
-                <h2 className="mt-4 text-3xl font-bold text-slate-950">More than 40 specialties, presented with premium visuals.</h2>
+        {/* Specialties Grid */}
+        <section className="bg-white py-16 sm:py-24 border-b border-[#E2E5E0]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-12">
+              <div className="max-w-xl">
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1F2E]">
+                  More than 40 specialties covered daily.
+                </h2>
               </div>
-              <div className="max-w-xl text-slate-600">
-                <p>
-                  Every specialty is represented by a polished image-driven card, so your specialty page looks high-end and communicates the right message instantly.
-                </p>
-              </div>
+              <p className="max-w-lg text-[#42525E] text-sm sm:text-base">
+                Explore dedicated workflows, modifier compliance, and payer strategies tailored to your specialty.
+              </p>
             </div>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {specialties.map((item, index) => (
-                <motion.div
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {specialties.map((item) => (
+                <Link
                   key={item.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: index * 0.08 }}
-                  className="group overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-950 shadow-lg"
+                  to={item.link}
+                  className="group editorial-card overflow-hidden flex flex-col"
                 >
-                  <Link to={item.link} className="block h-full">
-                    <div className="relative h-56 overflow-hidden">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
-                      <div className="absolute bottom-5 left-5 text-white">
-                        <p className="text-sm uppercase tracking-[0.24em] text-white/80">Specialty</p>
-                        <h3 className="mt-2 text-2xl font-bold">{item.name}</h3>
-                      </div>
+                  <div className="relative h-56 overflow-hidden bg-[#F1F3EF]">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F2E]/85 via-[#0B1F2E]/25 to-transparent" />
+                    <div className="absolute bottom-4 left-5 text-white">
+                      <h3 className="text-xl font-semibold">{item.name}</h3>
                     </div>
-                    <div className="border-t border-slate-800 bg-slate-950/95 p-6 transition-colors duration-300 group-hover:bg-slate-950">
-                      <p className="text-sm leading-6 text-slate-300">{item.description}</p>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          </motion.section>
-
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="rounded-[2rem] bg-[#111827] p-10 text-white shadow-xl"
-          >
-            <div className="grid gap-10 lg:grid-cols-3">
-              {features.map((feature, index) => (
-                <motion.div
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="rounded-[1.75rem] bg-slate-950/90 p-6 shadow-2xl"
-                >
-                  <div className="relative mb-6 h-48 overflow-hidden rounded-3xl bg-slate-800">
-                    <img src={feature.image} alt={feature.title} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" decoding="async" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent" />
                   </div>
-                  <h3 className="text-xl font-semibold">{feature.title}</h3>
-                  <p className="mt-4 text-slate-300 leading-7">{feature.description}</p>
-                </motion.div>
+                  <div className="p-6 flex flex-col flex-grow justify-between">
+                    <p className="text-sm leading-relaxed text-[#42525E]">{item.description}</p>
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0284C7]">
+                      View specialty <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </Link>
               ))}
             </div>
-          </motion.section>
+          </div>
+        </section>
 
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="rounded-[2rem] bg-white p-10 shadow-xl"
-          >
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+        {/* Dark Navy Feature Pillars */}
+        <section className="bg-[#0B1F2E] py-16 sm:py-24 text-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-12">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
+                How specialty pods protect practice revenue
+              </h2>
+            </div>
+
+            <div className="grid gap-6 lg:grid-cols-3">
+              {features.map((feature) => (
+                <div key={feature.title} className="dark-card overflow-hidden flex flex-col">
+                  <div className="h-48 overflow-hidden bg-[#132B3D]">
+                    <img
+                      src={feature.image}
+                      alt={feature.title}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="p-6 flex-grow">
+                    <h3 className="text-xl font-semibold text-white">{feature.title}</h3>
+                    <p className="mt-3 text-slate-300 text-sm leading-relaxed">{feature.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom Summary */}
+        <section className="bg-[#FAF9F6] py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl bg-white border border-[#E2E5E0] p-8 sm:p-12 grid gap-10 lg:grid-cols-2 lg:items-center">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">Why TransMedex</p>
-                <h2 className="mt-4 text-3xl font-bold text-slate-950">Professional specialty billing that drives confidence.</h2>
-                <p className="mt-4 text-lg leading-8 text-slate-600">
-                  Our image-first specialty page is designed to capture attention while presenting medical billing services in a polished, modern format.
+                <h2 className="font-display text-3xl font-semibold text-[#0B1F2E]">
+                  Specialty billing that builds payer and provider confidence.
+                </h2>
+                <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#42525E]">
+                  Every specialty pod combines domain-trained coders, payer-edit scrubbing, and dedicated account reporting.
                 </p>
-                <ul className="mt-8 space-y-4 text-slate-600">
-                  <li className="flex gap-3">
-                    <span className="mt-1 inline-flex h-3 w-3 rounded-full bg-primary" />
-                    Tailored billing and coding for every specialty and clinical service.
+                <ul className="mt-7 space-y-3.5 text-[#0B1F2E]">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-[#059669] mt-0.5 shrink-0" />
+                    <span className="text-sm sm:text-base">Tailored CPT, HCPCS, and ICD-10 coding for every clinical service.</span>
                   </li>
-                  <li className="flex gap-3">
-                    <span className="mt-1 inline-flex h-3 w-3 rounded-full bg-primary" />
-                    Smooth client communication and revenue-focused workflows.
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-[#059669] mt-0.5 shrink-0" />
+                    <span className="text-sm sm:text-base">Clear weekly A/R communication and revenue-focused denial appeals.</span>
                   </li>
-                  <li className="flex gap-3">
-                    <span className="mt-1 inline-flex h-3 w-3 rounded-full bg-primary" />
-                    Visual section designs that make your specialties page feel premium.
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-[#059669] mt-0.5 shrink-0" />
+                    <span className="text-sm sm:text-base">Direct integration inside your existing EHR without workflow disruption.</span>
                   </li>
                 </ul>
               </div>
-              <div className="overflow-hidden rounded-[2rem] bg-slate-100">
+              <div className="overflow-hidden rounded-xl border border-[#E2E5E0]">
                 <img
                   src="https://images.unsplash.com/photo-1550831107-1553da8c8464?auto=format&fit=crop&w=1200&q=80"
-                  alt="Medical billing team"
-                  className="h-full w-full object-cover"
+                  alt="Medical specialists team"
+                  className="h-[320px] sm:h-[380px] w-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
-          </motion.section>
-        </div>
+          </div>
+        </section>
       </main>
 
       <Footer />

@@ -8,17 +8,5 @@ export default () => {
     router.get('/', healthCheck);
     router.use('/contact', contactRouter);
 
-    // Dynamically load seoRouter if present (for local dev SEO Studio)
-    // Prevents production crashes when seo.js is excluded from git
-    import('./seo.js')
-        .then((module) => {
-            if (module && module.default) {
-                router.use('/seo', module.default);
-            }
-        })
-        .catch(() => {
-            // seo.js is omitted in production (safe to ignore)
-        });
-
     return router;
 };

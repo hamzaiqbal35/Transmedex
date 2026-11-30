@@ -10,16 +10,16 @@ function DelawarePage() {
   ];
 
   const locations = [
-    { name: 'New Castle County', image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Kent County', image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Sussex County', image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80' },
+    { name: 'New Castle County', image: '/images/states/de-new-castle.jpg' },
+    { name: 'Kent County', image: '/images/states/de-kent.jpg' },
+    { name: 'Sussex County', image: '/images/states/de-sussex.jpg' },
   ];
 
   return (
     <StatePageTemplate 
       stateName="Delaware"
-      seoDescription="Expert medical billing services in Delaware. AAPC-certified coders, comprehensive RCM, and AI-powered workflows."
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Flag_of_Delaware.svg/960px-Flag_of_Delaware.svg.png"
+      seoDescription="Expert medical billing services in Delaware. AAPC-certified coders and comprehensive RCM compliance."
+      heroImage="/images/states/de-hero.jpg"
       challenges={challenges}
       cities={locations}
       locationType="Counties"

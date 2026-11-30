@@ -1,22 +1,16 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
-function TrustIndicator({ value, label, icon: Icon, index = 0 }) {
+function TrustIndicator({ value, label, icon: Icon }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="text-center"
-    >
-      <div className="w-16 h-16 mx-auto mb-4 rounded-2xl gradient-bg flex items-center justify-center">
-        <Icon className="w-8 h-8 text-white" />
+    <div className="text-center">
+      <div className="w-12 h-12 mx-auto mb-4 rounded-lg bg-[#0284C7] flex items-center justify-center">
+        <Icon className="w-6 h-6 text-white" />
       </div>
-      <div className="text-4xl font-bold text-foreground mb-2" style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <div className="font-display text-4xl font-semibold text-[#0B1F2E] mb-1.5 tabular-nums">
         {value}
       </div>
-      <p className="text-muted-foreground font-medium">{label}</p>
-    </motion.div>
+      <p className="text-sm text-[#42525E] font-medium">{label}</p>
+    </div>
   );
 }
 

@@ -10,19 +10,19 @@ function NewYorkPage() {
   ];
 
   const locations = [
-    { name: 'Kings County', image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Queens County', image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=80' },
-    { name: 'New York County', image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Suffolk County', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Bronx County', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Nassau County', image: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Kings County', image: '/images/states/ny-kings.jpg' },
+    { name: 'Queens County', image: '/images/states/ny-queens.jpg' },
+    { name: 'New York County', image: '/images/states/ny-manhattan.jpg' },
+    { name: 'Suffolk County', image: '/images/states/ny-suffolk.jpg' },
+    { name: 'Bronx County', image: '/images/states/ny-bronx.jpg' },
+    { name: 'Nassau County', image: '/images/states/ny-nassau.jpg' },
   ];
 
   return (
     <StatePageTemplate 
       stateName="New York"
-      seoDescription="Expert medical billing services in New York. AAPC-certified coders, No-Fault compliance, and AI-powered workflows."
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Statue_of_Liberty%2C_statue%2C_Liberty_Island%2C_New_York.jpg/960px-Statue_of_Liberty%2C_statue%2C_Liberty_Island%2C_New_York.jpg"
+      seoDescription="Expert medical billing services in New York. AAPC-certified coders and No-Fault & Medicaid compliance."
+      heroImage="/images/states/ny-hero.jpg"
       challenges={challenges}
       cities={locations}
       locationType="Counties"

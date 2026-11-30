@@ -158,7 +158,7 @@ window.fetch = function(...args) {
 	const url = args[0] instanceof Request ? args[0].url : args[0];
 
 	// Skip WebSocket URLs
-	if (url.startsWith('ws:') || url.startsWith('wss:')) {
+	if (typeof url === 'string' && (url.startsWith('ws:') || url.startsWith('wss:'))) {
 		return originalFetch.apply(this, args);
 	}
 
@@ -166,12 +166,12 @@ window.fetch = function(...args) {
 		.then(async response => {
 			const contentType = response.headers.get('Content-Type') || '';
 
-			// Exclude HTML document responses
+			// Exclude HTML document responses and opaque cross-origin responses (e.g. analytics)
 			const isDocumentResponse =
 				contentType.includes('text/html') ||
 				contentType.includes('application/xhtml+xml');
 
-			if (!response.ok && !isDocumentResponse) {
+			if (!response.ok && !isDocumentResponse && response.type !== 'opaque' && response.status !== 0 && response.url) {
 					const responseClone = response.clone();
 					const errorFromRes = await responseClone.text();
 					const requestUrl = response.url;

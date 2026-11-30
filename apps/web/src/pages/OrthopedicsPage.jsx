@@ -1,147 +1,36 @@
-﻿import React from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { CheckCircle, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
+import React from 'react';
+import SpecialtyPageLayout from '@/components/SpecialtyPageLayout.jsx';
 
 function OrthopedicsPage() {
-  const challenges = [
-    'Complex surgical coding',
-    'Global period management',
-    'Implant and device billing',
-    'Multiple procedure discounting',
-    'Workers compensation claims',
-    'Prior authorization requirements'
-  ];
-
-  const solutions = [
-    'Orthopedic coding specialists',
-    'Global period tracking',
-    'Device billing expertise',
-    'Accurate modifier usage',
-    'Workers comp management',
-    'Authorization coordination'
-  ];
-
   return (
-    <>
-      
-      <div className="min-h-screen flex flex-col">
-        <Header />
-
-        <main className="flex-grow">
-          <section className="relative py-20 bg-[url('https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center">
-            <div className="absolute inset-0 bg-black/60" />
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="max-w-3xl"
-              >
-                <h1 className="text-4xl md:text-5xl font-bold mb-6 text-white" style={{ letterSpacing: '-0.02em' }}>
-                  Orthopedic billing services
-                </h1>
-                <p className="text-xl text-white/90 leading-relaxed mb-8">
-                  Specialized billing for orthopedic practices and surgery centers. Our team handles complex surgical coding, implant billing, and global period management with precision.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Button asChild size="lg" className="bg-primary text-white hover:bg-primary/90 transition-all duration-200 active:scale-[0.98]">
-                    <Link to="/contact">Contact Us</Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-slate-900 transition-all duration-200 active:scale-[0.98] bg-transparent">
-                    <a href="tel:+16097930400">Call +1 (609) 793-0400</a>
-                  </Button>
-                </div>
-              </motion.div>
-            </div>
-          </section>
-
-          <section className="py-20 bg-background">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  <h2 className="text-3xl font-bold mb-6 text-foreground">Orthopedic billing challenges</h2>
-                  <p className="text-muted-foreground leading-relaxed mb-8">
-                    Orthopedic billing requires specialized knowledge of surgical procedures and device billing:
-                  </p>
-                  <div className="space-y-4">
-                    {challenges.map((challenge, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                        className="flex items-start space-x-3"
-                      >
-                        <div className="w-6 h-6 rounded-full bg-destructive/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <div className="w-2 h-2 rounded-full bg-destructive" />
-                        </div>
-                        <span className="text-foreground">{challenge}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                >
-                  <h2 className="text-3xl font-bold mb-6 text-foreground">Our orthopedic solutions</h2>
-                  <p className="text-muted-foreground leading-relaxed mb-8">
-                    TransMedex provides expert billing services for orthopedic practices:
-                  </p>
-                  <div className="space-y-4">
-                    {solutions.map((solution, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                        className="flex items-start space-x-3"
-                      >
-                        <CheckCircle className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground">{solution}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-          </section>
-
-          <section className="py-20 bg-gradient-to-br from-primary to-[hsl(210,100%,50%)] text-primary-foreground">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                <h2 className="text-3xl md:text-4xl font-bold mb-6">Optimize your orthopedic practice revenue</h2>
-                <p className="text-xl mb-8 opacity-95 leading-relaxed">
-                  Partner with billing specialists who understand orthopedic coding and surgical billing.
-                </p>
-                <Button asChild size="lg" variant="secondary" className="bg-background text-foreground hover:bg-background/90 transition-all duration-200 active:scale-[0.98]">
-                  <Link to="/contact">
-                    Contact Us
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Link>
-                </Button>
-              </motion.div>
-            </div>
-          </section>
-        </main>
-
-        <Footer />
-      </div>
-    </>
+    <SpecialtyPageLayout
+      breadcrumbLabel="Orthopedics"
+      title="Orthopedic billing services"
+      subtitle="Specialized billing for orthopedic practices and surgery centers. Our team handles complex surgical coding, implant billing, and global period management with precision."
+      heroImage="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=1600&q=80"
+      challengesTitle="Orthopedic billing challenges"
+      challengesIntro="Orthopedic billing requires specialized knowledge of surgical procedures and device billing:"
+      challenges={[
+        'Complex surgical coding',
+        'Global period management',
+        'Implant and device billing',
+        'Multiple procedure discounting',
+        'Workers compensation claims',
+        'Prior authorization requirements',
+      ]}
+      solutionsTitle="Our orthopedic solutions"
+      solutionsIntro="TransMedex provides expert billing services for orthopedic practices:"
+      solutions={[
+        'Orthopedic coding specialists',
+        'Global period tracking',
+        'Device billing expertise',
+        'Accurate modifier usage',
+        'Workers comp management',
+        'Authorization coordination',
+      ]}
+      ctaTitle="Optimize your orthopedic practice revenue"
+      ctaSubtitle="Partner with billing specialists who understand orthopedic coding and surgical billing."
+    />
   );
 }
 

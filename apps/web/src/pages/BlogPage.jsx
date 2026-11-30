@@ -1,14 +1,11 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Search, Calendar, ArrowRight, BookOpen, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, ArrowRight, ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
-
 import { blogPosts } from '../data/blogData.js';
 
 const POSTS_PER_PAGE = 9;
-
 const categories = ['All', ...new Set(blogPosts.map((p) => p.category))];
 
 function BlogPage() {
@@ -43,178 +40,145 @@ function BlogPage() {
     setCurrentPage(1);
   };
 
-  /* Card animations */
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      transition: { delay: i * 0.06, duration: 0.45, ease: 'easeOut' }
-    })
-  };
-
   return (
-    <>
-      <div className="min-h-screen flex flex-col bg-white text-foreground">
-        <Header />
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0B1F2E]">
+      <Header />
 
-        <main className="flex-grow">
-          {/* ── Hero ── */}
-          <section className="relative bg-gradient-to-br from-[#0c4a6e] via-[#0369a1] to-[#0ea5e9] pt-32 pb-20 overflow-hidden">
-            {/* decorative blobs */}
-            <div className="absolute -top-20 -right-20 w-72 h-72 bg-white/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-60 h-60 bg-[#0da1df]/10 rounded-full blur-3xl pointer-events-none" />
+      <main className="flex-grow">
+        {/* Hero */}
+        <section className="bg-[#0B1F2E] py-16 sm:py-20 text-white">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="font-display text-4xl sm:text-5xl font-semibold text-white mb-4">
+              Billing &amp; Coding Resource Hub
+            </h1>
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+              Practical reference guides on CPT &amp; ICD-10 updates, payer compliance, and healthcare revenue cycle performance.
+            </p>
+          </div>
+        </section>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur border border-white/20 text-white/90 text-sm font-medium mb-6"
-              >
-                <BookOpen className="w-4 h-4" />
-                TransMedex Knowledge Hub
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.05 }}
-                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 leading-tight"
-              >
-                Blog & <span className="text-sky-200">Resources</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="text-lg text-white/75 max-w-2xl mx-auto mb-10"
-              >
-                Stay ahead with the latest insights on medical billing, CPT &amp; ICD-10 codes, compliance updates, and healthcare revenue optimization.
-              </motion.p>
-
-
-            </div>
-          </section>
-
-          {/* ── Category filter pills ── */}
-          <section className="bg-slate-50 border-b border-slate-100">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap gap-2.5 justify-center">
+        {/* Search & Category Filters */}
+        <section className="bg-white border-b border-[#E2E5E0] py-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
+                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                     selectedCategory === cat
-                      ? 'bg-[#0da1df] text-white shadow-md shadow-[#0da1df]/20'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:border-[#0da1df]/30 hover:text-[#0da1df]'
+                      ? 'bg-[#0B1F2E] text-white'
+                      : 'bg-[#FAF9F6] text-[#42525E] border border-[#E2E5E0] hover:border-[#0284C7]/40 hover:text-[#0B1F2E]'
                   }`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
-          </section>
 
-          {/* ── Blog Grid ── */}
-          <section className="py-14 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              {paginatedPosts.length === 0 ? (
-                <div className="text-center py-24">
-                  <div className="text-6xl mb-4">📭</div>
-                  <h3 className="text-xl font-bold text-slate-700 mb-2">No articles found</h3>
-                  <p className="text-slate-500">Try adjusting your search or filter.</p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {paginatedPosts.map((post, i) => (
-                    <motion.div
-                      key={post.id}
-                      custom={i}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, margin: '-40px' }}
-                      variants={cardVariants}
-                    >
-                      <Link
-                        to={`/resources/blog/${post.slug}`}
-                        className="group flex flex-col h-full rounded-2xl border border-slate-100 bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] overflow-hidden hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-400"
-                      >
-                        {/* Image area */}
-                        <div className="relative h-52 overflow-hidden bg-slate-100 shrink-0">
-                          {post.image ? (
-                            <img src={post.image} alt={post.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
-                          ) : (
-                            <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${post.color}22 0%, ${post.color}11 50%, #f1f5f9 100%)` }} />
-                          )}
-                          {/* Category badge */}
-                          <span
-                            className="absolute top-3 right-3 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest text-white shadow-sm"
-                            style={{ backgroundColor: post.color }}
-                          >
-                            {post.category}
-                          </span>
-                        </div>
-
-                        {/* Content */}
-                        <div className="flex flex-col flex-1 p-5">
-                          <h2 className="text-[17px] font-bold text-slate-900 leading-snug mb-2 group-hover:text-[#0da1df] transition-colors line-clamp-2">
-                            {post.title}
-                          </h2>
-                          <p className="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">
-                            {post.excerpt}
-                          </p>
-                          <div className="flex items-center gap-1.5 text-[#0da1df] font-bold text-sm group-hover:gap-2.5 transition-all duration-300">
-                            READ MORE <ArrowRight className="w-4 h-4" />
-                          </div>
-                        </div>
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-
-              {/* ── Pagination ── */}
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 mt-14">
-                  <button
-                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    disabled={currentPage === 1}
-                    className="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 text-slate-500 hover:bg-[#0da1df] hover:text-white hover:border-[#0da1df] transition-all disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-slate-500 disabled:hover:border-slate-200"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                    <button
-                      key={page}
-                      onClick={() => setCurrentPage(page)}
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold transition-all ${
-                        currentPage === page
-                          ? 'bg-[#0da1df] text-white shadow-md shadow-[#0da1df]/20'
-                          : 'border border-slate-200 text-slate-500 hover:border-[#0da1df]/30 hover:text-[#0da1df]'
-                      }`}
-                    >
-                      {page}
-                    </button>
-                  ))}
-                  <button
-                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    disabled={currentPage === totalPages}
-                    className="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 text-slate-500 hover:bg-[#0da1df] hover:text-white hover:border-[#0da1df] transition-all disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-slate-500 disabled:hover:border-slate-200"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
+            <div className="relative w-full lg:w-72 shrink-0">
+              <Search className="w-4 h-4 text-[#42525E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={handleSearchChange}
+                placeholder="Search CPT guides, topics..."
+                aria-label="Search articles"
+                className="w-full pl-10 pr-4 py-2 text-sm rounded-lg border border-[#D4D8D1] bg-[#FAF9F6] text-[#0B1F2E] placeholder:text-[#42525E]/70 focus:outline-none focus:border-[#0284C7] focus:bg-white"
+              />
             </div>
-          </section>
+          </div>
+        </section>
 
+        {/* Blog Grid */}
+        <section className="py-14 bg-[#FAF9F6]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {paginatedPosts.length === 0 ? (
+              <div className="text-center py-20 bg-white rounded-2xl border border-[#E2E5E0]">
+                <FileText className="w-10 h-10 text-[#42525E]/50 mx-auto mb-3" />
+                <h3 className="text-lg font-semibold text-[#0B1F2E] mb-1">No matching articles</h3>
+                <p className="text-sm text-[#42525E]">Try adjusting your search query or category filter.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {paginatedPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    to={`/resources/blog/${post.slug}`}
+                    className="group editorial-card flex flex-col h-full overflow-hidden"
+                  >
+                    <div className="relative h-48 overflow-hidden bg-[#F1F3EF] shrink-0 border-b border-[#E2E5E0]">
+                      {post.image ? (
+                        <img
+                          src={post.image}
+                          alt={post.title}
+                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-[#F1F3EF]" />
+                      )}
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B1F2E]/90 text-[11px] font-semibold text-white">
+                        {post.category}
+                      </span>
+                    </div>
 
-        </main>
+                    <div className="flex flex-col flex-1 p-6">
+                      <h2 className="font-sans text-lg font-semibold text-[#0B1F2E] leading-snug mb-2 group-hover:text-[#0284C7] transition-colors line-clamp-2">
+                        {post.title}
+                      </h2>
+                      <p className="text-[#42525E] text-sm leading-relaxed mb-4 line-clamp-3 flex-1">
+                        {post.excerpt}
+                      </p>
+                      <div className="flex items-center gap-1.5 text-[#0284C7] font-semibold text-sm">
+                        Read article <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
 
-        <Footer />
-      </div>
-    </>
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-2 mt-12">
+                <button
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  disabled={currentPage === 1}
+                  aria-label="Previous page"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center border border-[#E2E5E0] bg-white text-[#42525E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors disabled:opacity-40"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-semibold transition-colors tabular-nums ${
+                      currentPage === page
+                        ? 'bg-[#0B1F2E] text-white'
+                        : 'border border-[#E2E5E0] bg-white text-[#42525E] hover:border-[#0284C7] hover:text-[#0B1F2E]'
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={currentPage === totalPages}
+                  aria-label="Next page"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center border border-[#E2E5E0] bg-white text-[#42525E] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors disabled:opacity-40"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
 }
 

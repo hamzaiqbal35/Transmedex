@@ -7,15 +7,7 @@ function SEOHead({ defaultTitle = 'TransMedex | Medical Billing Services Company
   const location = useLocation();
   const currentPath = location.pathname;
   
-  let pageSEO = seoConfig[currentPath] || {};
-  if (typeof window !== 'undefined') {
-    try {
-      const localOverrides = JSON.parse(localStorage.getItem('transmedex_seo_override') || '{}');
-      if (localOverrides[currentPath]) {
-        pageSEO = { ...pageSEO, ...localOverrides[currentPath] };
-      }
-    } catch (e) {}
-  }
+  const pageSEO = seoConfig[currentPath] || {};
   
   const title = pageSEO.title || defaultTitle;
   const description = pageSEO.description || defaultDescription;

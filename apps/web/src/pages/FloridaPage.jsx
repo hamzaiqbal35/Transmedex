@@ -10,19 +10,19 @@ function FloridaPage() {
   ];
 
   const locations = [
-    { name: 'Miami-Dade County', image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Broward County', image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Palm Beach County', image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Hillsborough County', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Orange County', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Pinellas County', image: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Miami-Dade County', image: '/images/states/fl-miami-dade.jpg' },
+    { name: 'Broward County', image: '/images/states/fl-broward.jpg' },
+    { name: 'Palm Beach County', image: '/images/states/fl-palm-beach.jpg' },
+    { name: 'Hillsborough County', image: '/images/states/fl-hillsborough.jpg' },
+    { name: 'Orange County', image: '/images/states/fl-orange.jpg' },
+    { name: 'Pinellas County', image: '/images/states/fl-pinellas.jpg' },
   ];
 
   return (
     <StatePageTemplate 
       stateName="Florida"
-      seoDescription="Expert medical billing services in Florida. AAPC-certified coders, PIP compliance, and AI-powered workflows."
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Ocean_drive_day_2009j.JPG/960px-Ocean_drive_day_2009j.JPG"
+      seoDescription="Expert medical billing services in Florida. AAPC-certified coders and strict PIP & Medicare compliance."
+      heroImage="/images/states/fl-hero.jpg"
       challenges={challenges}
       cities={locations}
       locationType="Counties"

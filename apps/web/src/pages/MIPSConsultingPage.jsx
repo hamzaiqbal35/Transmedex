@@ -1,194 +1,85 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
+import React from 'react';
+import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 
 function MIPSConsultingPage() {
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '' });
-
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    console.log('Contact Us request:', form);
-    alert('Thanks — we received your request.');
-  }
-
   return (
-    <>
-      
-      <div className="min-h-screen flex flex-col">
-        <Header />
-
-        <main className="flex-grow">
-          <section className="relative py-20 bg-[url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center text-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-5xl mx-auto">
-                <div className="backdrop-blur-sm bg-black/40 rounded-2xl p-8">
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-                    <div>
-                      <h1 className="text-4xl md:text-5xl font-bold mb-4">MIPS Consulting & Compliance</h1>
-                      <p className="text-lg opacity-90 mb-6">Strategic MIPS consulting to optimize performance scores, complete improvement activities, and avoid downward payment adjustments under the Quality Payment Program.</p>
-                      <div className="flex flex-col sm:flex-row gap-3">
-                        <Button asChild size="lg" className="bg-primary text-primary-foreground">
-                          <Link to="/contact">Contact Us</Link>
-                        </Button>
-                        <Button asChild size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-slate-900">
-                          <a href="tel:+16097930400">Call +1 (609) 793-0400</a>
-                        </Button>
-                      </div>
-                    </div>
-
-                    <div className="bg-white/10 rounded-2xl p-6 border border-white/20 backdrop-blur-md h-full flex flex-col justify-center">
-    <h3 className="text-2xl font-semibold mb-4 text-white">MIPS Score Optimization</h3>
-    <ul className="space-y-4 text-white/80 text-lg">
-        <li className="flex items-start gap-3"><span className="text-primary font-bold">✓</span> Avoid Medicare payment penalties</li>
-        <li className="flex items-start gap-3"><span className="text-primary font-bold">✓</span> Maximize positive payment adjustments</li>
-        <li className="flex items-start gap-3"><span className="text-primary font-bold">✓</span> Custom quality measure selection</li>
-        <li className="flex items-start gap-3"><span className="text-primary font-bold">✓</span> End-to-end data submission support</li>
-    </ul>
-</div>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </section>
-
-          <section className="py-12 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="col-span-2">
-                  <h2 className="text-3xl font-bold mb-4">Comprehensive MIPS Strategy & Execution</h2>
-                  <p className="text-muted-foreground mb-6">We provide end-to-end MIPS support: performance category selection, measure selection, improvement activity planning, EHR implementation guidance, and quarterly reporting to CMS to maximize your final score and avoid penalties.</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 border rounded-lg">
-                      <h3 className="font-semibold mb-2">Performance Category Assessment</h3>
-                      <p className="text-sm text-muted-foreground">Evaluate Merit-based Incentive Payment System (MIPS) vs. Advanced APM eligibility based on practice size and revenue.</p>
-                    </div>
-                    <div className="p-4 border rounded-lg">
-                      <h3 className="font-semibold mb-2">Measure Selection & Planning</h3>
-                      <p className="text-sm text-muted-foreground">Strategic selection of quality and cost measures aligned with your specialty and operational capabilities.</p>
-                    </div>
-                    <div className="p-4 border rounded-lg">
-                      <h3 className="font-semibold mb-2">Improvement Activity Completion</h3>
-                      <p className="text-sm text-muted-foreground">Documentation and attestation of improvement activities to meet MIPS scoring requirements.</p>
-                    </div>
-                    <div className="p-4 border rounded-lg">
-                      <h3 className="font-semibold mb-2">CMS Reporting & Optimization</h3>
-                      <p className="text-sm text-muted-foreground">Accurate quarterly and annual performance data submission to maximize final MIPS score.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <aside className="bg-card rounded-2xl p-6 shadow border border-border">
-                  <div className="mb-4">
-                    <div className="text-4xl font-bold text-primary">45%</div>
-                    <p className="text-sm text-muted-foreground">Avg. MIPS score improvement</p>
-                  </div>
-                  <div className="mb-4">
-                    <div className="text-4xl font-bold text-primary">0%</div>
-                    <p className="text-sm text-muted-foreground">Payment penalties avoided</p>
-                  </div>
-                  <div>
-                    <div className="text-4xl font-bold text-primary">99%</div>
-                    <p className="text-sm text-muted-foreground">CMS compliance rate</p>
-                  </div>
-                </aside>
-              </div>
-            </div>
-          </section>
-
-          <section className="py-12 bg-secondary text-secondary-foreground">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <h2 className="text-3xl font-bold mb-6 text-center">MIPS Program Expertise by Specialty</h2>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                {[
-                  { specialty: 'Primary Care', focus: 'Preventive care & chronic disease management' },
-                  { specialty: 'Orthopedics', focus: 'Surgical outcomes & patient safety measures' },
-                  { specialty: 'Cardiology', focus: 'Heart disease management & quality metrics' },
-                  { specialty: 'Behavioral Health', focus: 'Mental health outcomes & treatment compliance' },
-                ].map((s, i) => (
-                  <div key={i} className="bg-white text-slate-900 p-6 rounded-xl shadow-md border border-slate-100">
-                    <h4 className="font-semibold text-lg mb-2">{s.specialty}</h4>
-                    <p className="text-sm text-slate-600">{s.focus}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="py-12 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <h3 className="text-xl font-semibold mb-6 text-center">EHR & Data Platform Integration</h3>
-              <div className="grid grid-cols-2 md:grid-cols-6 gap-4 items-center">
-                {['eClinicalWorks','Epic','Cerner','Athenahealth','NextGen','Medidata'].map((name)=> (
-                  <div key={name} className="flex items-center justify-center p-4 border rounded-md bg-background text-sm text-muted-foreground">
-                    {name}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-
-          <section className="py-12 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-                <div className="text-center md:text-left">
-                  <h3 className="text-xl font-semibold mb-3">Compliance & Documentation</h3>
-                  <p className="text-sm text-muted-foreground">Full audit trail, HIPAA compliance, and CMS-aligned reporting documentation.</p>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="p-4 border rounded-lg">CMS Quality Reporting System (QRS) expertise</div>
-                  <div className="p-4 border rounded-lg">Annual MIPS performance audits</div>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="p-4 border rounded-lg">HIPAA-compliant data handling</div>
-                  <div className="p-4 border rounded-lg">Real-time performance tracking</div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="py-12 bg-background">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-              <h3 className="text-2xl font-bold mb-6 text-center">MIPS Program FAQs</h3>
-              <div className="space-y-3">
-                <details className="p-4 border rounded-lg">
-                  <summary className="font-semibold">What is MIPS and who is eligible?</summary>
-                  <p className="mt-2 text-sm text-muted-foreground">MIPS (Merit-based Incentive Payment System) is part of CMS Quality Payment Program. Most clinicians with &gt;$90K Medicare revenue are subject to MIPS reporting requirements.</p>
-                </details>
-                <details className="p-4 border rounded-lg">
-                  <summary className="font-semibold">What happens if I don't report MIPS?</summary>
-                  <p className="mt-2 text-sm text-muted-foreground">Non-reporting results in a downward payment adjustment (penalty) of up to 9%. Reporting, even with a lower score, helps avoid penalties.</p>
-                </details>
-                <details className="p-4 border rounded-lg">
-                  <summary className="font-semibold">How is the MIPS score calculated?</summary>
-                  <p className="mt-2 text-sm text-muted-foreground">MIPS combines performance categories: Quality (30%), Cost (15%), Improvement Activities (15%), and Promoting Interoperability (25%). Total: 100 points.</p>
-                </details>
-              </div>
-            </div>
-          </section>
-
-          <section className="py-12 bg-gradient-to-br from-primary to-[hsl(260,70%,50%)] text-primary-foreground">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-              <h2 className="text-3xl font-bold mb-4">Maximize Your MIPS Performance & Avoid Penalties</h2>
-              <p className="mb-6 text-secondary-foreground text-white">Get expert guidance on measure selection, improvement activities, and CMS reporting to optimize your MIPS score.</p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button asChild size="lg"><Link to="/contact">Get MIPS strategy session</Link></Button>
-                <Button asChild size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-slate-900"><Link to="/contact">Schedule call</Link></Button>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        <Footer />
-      </div>
-    </>
+    <ServicePageLayout
+      breadcrumbLabel="MIPS Consulting"
+      title="MIPS Consulting & Compliance"
+      subtitle="Strategic MIPS consulting to optimize performance scores, complete improvement activities, and avoid downward payment adjustments under the Quality Payment Program."
+      heroImage="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80"
+      heroChecklistTitle="MIPS Score Optimization"
+      heroChecklist={[
+        'Avoid Medicare payment penalties',
+        'Maximize positive payment adjustments',
+        'Custom quality measure selection',
+        'End-to-end data submission support',
+      ]}
+      overviewTitle="Comprehensive MIPS Strategy & Execution"
+      overviewSubtitle="We provide end-to-end MIPS support: performance category selection, measure selection, improvement activity planning, EHR implementation guidance, and quarterly reporting to CMS to maximize your final score and avoid penalties."
+      capabilities={[
+        {
+          title: 'Performance Category Assessment',
+          description: 'Evaluate Merit-based Incentive Payment System (MIPS) vs. Advanced APM eligibility based on practice size and revenue.',
+        },
+        {
+          title: 'Measure Selection & Planning',
+          description: 'Strategic selection of quality and cost measures aligned with your specialty and operational capabilities.',
+        },
+        {
+          title: 'Improvement Activity Completion',
+          description: 'Documentation and attestation of improvement activities to meet MIPS scoring requirements.',
+        },
+        {
+          title: 'CMS Reporting & Optimization',
+          description: 'Accurate quarterly and annual performance data submission to maximize final MIPS score.',
+        },
+      ]}
+      metricsTitle="QPP Impact"
+      metrics={[
+        { value: '45%', label: 'Avg. MIPS score improvement' },
+        { value: '0%', label: 'Payment penalties incurred' },
+        { value: '99%', label: 'CMS compliance rate' },
+      ]}
+      cardsTitle="MIPS Program Expertise by Specialty"
+      cardsColumns={4}
+      cards={[
+        { title: 'Primary Care', description: 'Preventive care & chronic disease management' },
+        { title: 'Orthopedics', description: 'Surgical outcomes & patient safety measures' },
+        { title: 'Cardiology', description: 'Heart disease management & quality metrics' },
+        { title: 'Behavioral Health', description: 'Mental health outcomes & treatment compliance' },
+      ]}
+      integrationsTitle="EHR & Data Platform Integration"
+      integrations={['eClinicalWorks', 'Epic', 'Cerner', 'Athenahealth', 'NextGen', 'Medidata']}
+      compliance={{
+        title: 'Compliance & Documentation',
+        description: 'Full audit trail, HIPAA compliance, and CMS-aligned reporting documentation.',
+        items: [
+          'CMS Quality Reporting System (QRS) expertise',
+          'Annual MIPS performance audits',
+          'HIPAA-compliant data handling',
+          'Real-time performance tracking',
+        ],
+      }}
+      faqTitle="MIPS Program FAQs"
+      faqs={[
+        {
+          question: 'What is MIPS and who is eligible?',
+          answer: 'MIPS (Merit-based Incentive Payment System) is part of the CMS Quality Payment Program. Most clinicians with over $90K in Medicare Part B allowed charges are subject to MIPS reporting requirements.',
+        },
+        {
+          question: "What happens if I don't report MIPS?",
+          answer: 'Non-reporting results in a downward payment adjustment (penalty) of up to 9%. Reporting, even with a baseline score, helps avoid automatic penalties.',
+        },
+        {
+          question: 'How is the MIPS score calculated?',
+          answer: 'MIPS combines performance categories: Quality (30%), Cost (30%), Improvement Activities (15%), and Promoting Interoperability (25%) for a total of 100 points.',
+        },
+      ]}
+      ctaTitle="Maximize Your MIPS Performance & Avoid Penalties"
+      ctaSubtitle="Get expert guidance on measure selection, improvement activities, and CMS reporting to optimize your MIPS score."
+      ctaPrimaryLabel="Get MIPS strategy session"
+    />
   );
 }
 

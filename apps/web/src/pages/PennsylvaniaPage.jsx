@@ -10,19 +10,19 @@ function PennsylvaniaPage() {
   ];
 
   const locations = [
-    { name: 'Philadelphia County', image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Allegheny County', image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Montgomery County', image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Bucks County', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Delaware County', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80' },
-    { name: 'Lancaster County', image: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Philadelphia County', image: '/images/states/pa-philadelphia.jpg' },
+    { name: 'Allegheny County', image: '/images/states/pa-allegheny.jpg' },
+    { name: 'Montgomery County', image: '/images/states/pa-montgomery.jpg' },
+    { name: 'Bucks County', image: '/images/states/pa-bucks.jpg' },
+    { name: 'Delaware County', image: '/images/states/pa-delaware.jpg' },
+    { name: 'Lancaster County', image: '/images/states/pa-lancaster.jpg' },
   ];
 
   return (
     <StatePageTemplate 
       stateName="Pennsylvania"
-      seoDescription="Expert medical billing services in Pennsylvania. AAPC-certified coders, comprehensive RCM, and AI-powered workflows."
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Independence_Hall.jpg/960px-Independence_Hall.jpg"
+      seoDescription="Expert medical billing services in Pennsylvania. AAPC-certified coders and regional payer compliance."
+      heroImage="/images/states/pa-hero.jpg"
       challenges={challenges}
       cities={locations}
       locationType="Counties"
