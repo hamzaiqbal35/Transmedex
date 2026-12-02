@@ -55,13 +55,18 @@ const AdvancedMDPage = lazy(() => import('@/pages/AdvancedMDPage.jsx'));
 const ICANotesPage = lazy(() => import('@/pages/ICANotesPage.jsx'));
 const NextGenPage = lazy(() => import('@/pages/NextGenPage.jsx'));
 const CareCloudPage = lazy(() => import('@/pages/CareCloudPage.jsx'));
+const EMRTemplate = lazy(() => import('@/pages/EMRTemplate.jsx'));
 const GenericPage = lazy(() => import('@/pages/GenericPage.jsx'));
 const CompanyPage = lazy(() => import('@/pages/CompanyPage.jsx'));
 const BlogPage = lazy(() => import('@/pages/BlogPage.jsx'));
 const BlogTemplate = lazy(() => import('@/pages/BlogTemplate.jsx'));
+const CaseStudiesPage = lazy(() => import('@/pages/CaseStudiesPage.jsx'));
 const PricingPage = lazy(() => import('@/pages/PricingPage.jsx'));
 const EHRMainPage = lazy(() => import('@/pages/EHRMainPage.jsx'));
 const StatesMainPage = lazy(() => import('@/pages/StatesMainPage.jsx'));
+const StateTemplate = lazy(() => import('@/pages/StateTemplate.jsx'));
+const PrivacyPolicyPage = lazy(() => import('@/pages/PrivacyPolicyPage.jsx'));
+const TermsOfServicePage = lazy(() => import('@/pages/TermsOfServicePage.jsx'));
 
 function App() {
   return (
@@ -108,7 +113,7 @@ function App() {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/services/:slug" element={<GenericPage categoryOverride="services" />} />
 
-        <Route path="/emr/:slug" element={<GenericPage categoryOverride="emr" />} />
+        <Route path="/emr/:slug" element={<EMRTemplate />} />
         <Route path="/states/texas" element={<TexasPage />} />
         <Route path="/states/california" element={<CaliforniaPage />} />
         <Route path="/states/delaware" element={<DelawarePage />} />
@@ -117,7 +122,7 @@ function App() {
         <Route path="/states/new-jersey" element={<NewJerseyPage />} />
         <Route path="/states/new-york" element={<NewYorkPage />} />
         <Route path="/states/pennsylvania" element={<PennsylvaniaPage />} />
-        <Route path="/states/:slug" element={<GenericPage categoryOverride="states" />} />
+        <Route path="/states/:slug" element={<StateTemplate />} />
         
         {/* Who We Serve Routes */}
         <Route path="/who-we-serve/medical-group-practices" element={<MedicalGroupPracticesPage />} />
@@ -129,10 +134,16 @@ function App() {
         
         {/* Resources & Blog Routes */}
         <Route path="/resources/company" element={<CompanyPage />} />
+        <Route path="/resources/case-studies" element={<CaseStudiesPage />} />
+        <Route path="/case-studies" element={<CaseStudiesPage />} />
         <Route path="/resources/blog" element={<BlogPage />} />
         <Route path="/resources/blog/:slug" element={<BlogTemplate />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogTemplate />} />
+        <Route path="/resources/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/resources/terms-of-service" element={<TermsOfServicePage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms-of-service" element={<TermsOfServicePage />} />
         <Route path="/resources/:slug" element={<GenericPage categoryOverride="resources" />} />
         
         {/* Catch-all 404 */}

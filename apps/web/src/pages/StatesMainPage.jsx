@@ -3,58 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
+import { statesDataMap } from '@/data/statesData.js';
 
-const stateImages = {
-  'Alabama': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Birmingham%2C_Alabama.jpg/960px-Birmingham%2C_Alabama.jpg',
-  'Alaska': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Wonder_Lake_and_Denali.jpg/960px-Wonder_Lake_and_Denali.jpg',
-  'Arizona': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Canyon_River_Tree_%28165872763%29.jpeg/960px-Canyon_River_Tree_%28165872763%29.jpeg',
-  'Arkansas': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Steamy_Entrance_Springs_on_Cold_Night_in_Hot_Springs_National_Park.jpg/960px-Steamy_Entrance_Springs_on_Cold_Night_in_Hot_Springs_National_Park.jpg',
+const flagshipStateImages = {
   'California': '/images/states/ca-hero.jpg',
-  'Colorado': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Rocky_Mountain_National_Park_in_September_2011_-_Glacier_Gorge_from_Bear_Lake.JPG/960px-Rocky_Mountain_National_Park_in_September_2011_-_Glacier_Gorge_from_Bear_Lake.JPG',
-  'Connecticut': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Hartford%2C_CT_skyline_%28cropped%29.jpg/960px-Hartford%2C_CT_skyline_%28cropped%29.jpg',
   'Delaware': '/images/states/de-hero.jpg',
   'Florida': '/images/states/fl-hero.jpg',
-  'Georgia': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/A2ATL20250614-0721_%28cropped%29.jpg/960px-A2ATL20250614-0721_%28cropped%29.jpg',
-  'Hawaii': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2022_Views_from_Diamond_Head_02.jpg/960px-2022_Views_from_Diamond_Head_02.jpg',
-  'Idaho': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Shoshone_Falls%2C_Idaho.jpg/960px-Shoshone_Falls%2C_Idaho.jpg',
-  'Illinois': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Millennium_Square%2C_Chicago%2C_Illinois_%289181701264%29.jpg/960px-Millennium_Square%2C_Chicago%2C_Illinois_%289181701264%29.jpg',
-  'Indiana': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Indianapolis-motor-speedway-1848561.jpg/960px-Indianapolis-motor-speedway-1848561.jpg',
-  'Iowa': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Morning_Skyline_-_Des_Moines%2C_Iowa_-_Winter_on_the_Des_Moines_River_%2824805016620%29_%28cropped%29.jpg/960px-Morning_Skyline_-_Des_Moines%2C_Iowa_-_Winter_on_the_Des_Moines_River_%2824805016620%29_%28cropped%29.jpg',
-  'Kansas': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Monument_Rocks.jpg/960px-Monument_Rocks.jpg',
-  'Kentucky': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Mammoth_Cave_Rotunda_%28USGS_Lwt02830%29.jpg/960px-Mammoth_Cave_Rotunda_%28USGS_Lwt02830%29.jpg',
-  'Louisiana': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/French_Quarter%2C_looking_north_with_Mississippi_River_to_the_right_2011.jpg/960px-French_Quarter%2C_looking_north_with_Mississippi_River_to_the_right_2011.jpg',
-  'Maine': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Acadia_National_Park_02.JPG/960px-Acadia_National_Park_02.JPG',
-  'Maryland': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Inner_Harbor_2020.jpg/960px-Inner_Harbor_2020.jpg',
-  'Massachusetts': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Faneuil_Hall_%285813514354%29.jpg/960px-Faneuil_Hall_%285813514354%29.jpg',
-  'Michigan': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Mackinac_Bridge_2022.jpg/960px-Mackinac_Bridge_2022.jpg',
-  'Minnesota': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/2018_Mall_of_America_01.jpg/960px-2018_Mall_of_America_01.jpg',
-  'Mississippi': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Illinois_Monument.jpg/960px-Illinois_Monument.jpg',
-  'Missouri': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/St_Louis_night_expblend_cropped.jpg/960px-St_Louis_night_expblend_cropped.jpg',
-  'Montana': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Mountain_Goat_at_Hidden_Lake.jpg/960px-Mountain_Goat_at_Hidden_Lake.jpg',
-  'Nebraska': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Chimney_Rock_NE.jpg/960px-Chimney_Rock_NE.jpg',
   'Nevada': '/images/states/nv-hero.jpg',
-  'New Hampshire': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Portsmouth%2C_NH.jpg/960px-Portsmouth%2C_NH.jpg',
   'New Jersey': '/images/states/nj-hero.jpg',
-  'New Mexico': 'https://upload.wikimedia.org/wikipedia/commons/d/dd/Carlsbad_Interior_Formations.jpg',
   'New York': '/images/states/ny-hero.jpg',
-  'North Carolina': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Biltmore_Estate%2C_Asheville%2C_North_Carolina.jpg/960px-Biltmore_Estate%2C_Asheville%2C_North_Carolina.jpg',
-  'North Dakota': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/View_of_Theodore_Roosevelt_National_Park.jpg/960px-View_of_Theodore_Roosevelt_National_Park.jpg',
-  'Ohio': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Rock_and_Roll_Hall_of_Fame_-_Joy_of_Museums_1.jpg/960px-Rock_and_Roll_Hall_of_Fame_-_Joy_of_Museums_1.jpg',
-  'Oklahoma': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Oklahoma_City_skyline_from_drone.jpg/960px-Oklahoma_City_skyline_from_drone.jpg',
-  'Oregon': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Crater_Lake_winter_pano2.jpg/960px-Crater_Lake_winter_pano2.jpg',
   'Pennsylvania': '/images/states/pa-hero.jpg',
-  'Rhode Island': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Breakers_01.jpg/960px-Breakers_01.jpg',
-  'South Carolina': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/East_Battery_Street_Charleston_Aug2010.jpg/960px-East_Battery_Street_Charleston_Aug2010.jpg',
-  'South Dakota': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Mount_Rushmore_detail_view_%28100MP%29.jpg/960px-Mount_Rushmore_detail_view_%28100MP%29.jpg',
-  'Tennessee': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/View_atop_Cliff_Tops_on_Mount_LeConte%2C_GSMNP%2C_TN.jpg/960px-View_atop_Cliff_Tops_on_Mount_LeConte%2C_GSMNP%2C_TN.jpg',
   'Texas': '/images/states/tx-hero.jpg',
-  'Utah': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Zion_angels_landing_view.jpg/960px-Zion_angels_landing_view.jpg',
-  'Vermont': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Stowe_VT_1-30-2026a.jpg/960px-Stowe_VT_1-30-2026a.jpg',
-  'Virginia': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/West_Face_of_Mansion%2C_Mount_Vernon%2C_Near_Alexandria%2C_Virginia_%282731038734%29.jpg/960px-West_Face_of_Mansion%2C_Mount_Vernon%2C_Near_Alexandria%2C_Virginia_%282731038734%29.jpg',
-  'Washington': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Space_Needle_2011-07-04.jpg/960px-Space_Needle_2011-07-04.jpg',
-  'West Virginia': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/New_River_Gorge_Bridge.jpg/960px-New_River_Gorge_Bridge.jpg',
-  'Wisconsin': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Wisconsin_Dells%2C_Wisconsin.jpg/960px-Wisconsin_Dells%2C_Wisconsin.jpg',
-  'Wyoming': 'https://upload.wikimedia.org/wikipedia/commons/7/73/Grand_Canyon_of_yellowstone.jpg',
 };
 
 const specificStatesData = [
@@ -77,14 +36,16 @@ const allStatesList = [
 ];
 
 const statesData = allStatesList.map((stateName) => {
+  const slug = stateName.toLowerCase().replace(/\s+/g, '-');
   const specificData = specificStatesData.find((s) => s.name === stateName);
+  const stateEntry = statesDataMap[slug];
   return {
     name: stateName,
-    path: `/states/${stateName.toLowerCase().replace(/\s+/g, '-')}`,
+    path: `/states/${slug}`,
     desc: specificData
       ? specificData.desc
-      : `Optimize revenue cycle management with TransMedex medical billing services in ${stateName}—reducing denials and ensuring state payer compliance.`,
-    image: stateImages[stateName] || 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=600&q=80',
+      : stateEntry?.tagline || `Optimize revenue cycle management with TransMedex medical billing services in ${stateName}.`,
+    image: flagshipStateImages[stateName] || stateEntry?.heroImage || 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=600&q=80',
   };
 });
 

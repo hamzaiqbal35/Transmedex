@@ -4,10 +4,11 @@ import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 function PatientBenefitsEligibilityPage() {
   return (
     <ServicePageLayout
+      layoutVariant="editorial-light"
       breadcrumbLabel="Benefits & Eligibility"
       title="Patient Benefits & Eligibility Verification"
       subtitle="Real-time eligibility verification and benefits checking to confirm coverage, deductibles, copays, and coinsurance before patient visits—preventing claim denials and billing disputes."
-      heroImage="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80"
+      heroImage="https://images.unsplash.com/photo-1758691463203-cce9d415b2b5?auto=format&fit=crop&w=1200&q=80"
       overviewTitle="Comprehensive Patient Eligibility Management"
       overviewSubtitle="We verify eligibility and benefits in real-time at point-of-service, capturing insurance details, patient responsibility estimates, and pre-authorization requirements to ensure accurate billing and informed patient communication."
       capabilities={[

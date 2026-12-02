@@ -4,10 +4,11 @@ import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 function MedicalCodingPage() {
   return (
     <ServicePageLayout
+      layoutVariant="editorial-light"
       breadcrumbLabel="Medical Coding"
       title="Medical Coding & Clinical Documentation"
       subtitle="AAPC-certified coders who specialize in accurate ICD-10, CPT, and HCPCS coding to reduce denials and accelerate reimbursement."
-      heroImage="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80"
+      heroImage="https://images.unsplash.com/photo-1666214280250-41f16ba24a26?auto=format&fit=crop&w=1200&q=80"
       primaryCtaLabel="Get free coding audit"
       heroChecklistTitle="Certified Coding Standards"
       heroChecklist={[

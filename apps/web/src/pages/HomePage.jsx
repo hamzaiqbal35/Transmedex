@@ -226,7 +226,7 @@ function HomePage() {
                 <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.5rem] font-semibold tracking-[-0.025em] text-[#0B1F2E] leading-[1.07]">
                   Medical billing built for{' '}
                   <span className="italic text-[#0284C7]">clean claims</span>{' '}
-                  and predictable cash flow.
+                  and predictable cash flow
                 </h1>
 
                 <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#42525E]">
@@ -285,8 +285,8 @@ function HomePage() {
                 <div className="overflow-hidden rounded-2xl border border-[#0B1F2E]/15 bg-[#0B1F2E] shadow-[0_28px_60px_-24px_rgba(11,31,46,0.35)]">
                   <div className="relative h-[260px] sm:h-[320px] lg:h-[340px] w-full overflow-hidden">
                     <img
-                      src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=85"
-                      alt="Healthcare specialists reviewing clinical billing and electronic health records"
+                      src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1400&q=85"
+                      alt="Medical billing specialist working on laptop with stethoscope in clinic office"
                       className="h-full w-full object-cover object-center"
                       fetchPriority="high"
                       loading="eager"

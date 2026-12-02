@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   Check, FileText, Clock, HeartHandshake,
   FileCheck, CheckCircle, TrendingUp, Calculator,
-  Handshake, ArrowRight, Phone
+  Handshake, ArrowRight, Phone, ChevronRight, MapPin, Mail
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -145,6 +145,35 @@ function ContactPage() {
       <Header />
 
       <main className="flex-grow">
+        {/* Executive Navy Header */}
+        <section className="bg-[#0B1F2E] text-white py-12 lg:py-16 border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-12 items-end">
+            <div className="lg:col-span-8">
+              <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-xs font-medium text-slate-300">
+                <Link to="/" className="hover:text-white transition-colors">Home</Link>
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                <span className="text-white font-semibold">Contact</span>
+              </nav>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08] text-white">
+                Schedule your complimentary 10-day A/R audit.
+              </h1>
+              <p className="mt-4 max-w-2xl text-base text-slate-300 leading-relaxed">
+                Speak directly with a senior revenue cycle specialist—get a custom rate proposal, denial root-cause review, and EHR onboarding timeline within one business day.
+              </p>
+            </div>
+            <div className="lg:col-span-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="dark-card p-4 flex items-center gap-3">
+                <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                <span className="text-xs text-slate-200">Offices in Dallas, TX &amp; Voorhees, NJ</span>
+              </div>
+              <div className="dark-card p-4 flex items-center gap-3">
+                <Mail className="w-4 h-4 text-[#10B981] shrink-0" />
+                <a href="mailto:info@transmedex.org" className="text-xs font-semibold text-white hover:text-[#38BDF8]">info@transmedex.org</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Form & Value Prop Split */}
         <section className="py-16 lg:py-20 bg-[#FAF9F6] border-b border-[#E2E5E0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -374,7 +403,7 @@ function ContactPage() {
             </p>
             <div className="rounded-2xl overflow-hidden border border-[#E2E5E0] shadow-sm bg-white">
               <img
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1600"
+                src="https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?auto=format&fit=crop&w=1200&q=80"
                 alt="Practice financial analytics"
                 className="w-full h-auto object-cover max-h-[500px]"
                 loading="lazy"

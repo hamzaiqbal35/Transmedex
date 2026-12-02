@@ -4,10 +4,11 @@ import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 function MedicalAuditPage() {
   return (
     <ServicePageLayout
+      layoutVariant="dark-bento"
       breadcrumbLabel="Medical Billing Audits"
       title="Medical Billing Audits"
       subtitle="Comprehensive audits across coding, documentation, billing, and compliance to identify revenue leaks, prevent claim denials, and reduce regulatory risk before external audits occur."
-      heroImage="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80"
+      heroImage="https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?auto=format&fit=crop&w=1200&q=80"
       heroChecklistTitle="Comprehensive Auditing"
       heroChecklist={[
         'Identify undercoding and overcoding risks',

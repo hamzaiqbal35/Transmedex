@@ -178,6 +178,49 @@ export default function SpecialtiesPage() {
           </div>
         </section>
 
+        {/* Extended Specialty Directory */}
+        <section className="bg-[#FAF9F6] py-16 border-b border-[#E2E5E0]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-10">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
+                Full Specialty Directory
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-[#0B1F2E]">
+                Explore dedicated specialty billing pods
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              {[
+                { name: 'Pain Management', tag: 'Interventional', link: '/specialties/pain-management' },
+                { name: 'Nephrology', tag: 'ESRD / Dialysis', link: '/specialties/nephrology' },
+                { name: 'ASC Billing', tag: 'Surgery Centers', link: '/specialties/asc-billing' },
+                { name: 'Neurology', tag: 'EEG / EMG / Botox', link: '/specialties/neurology' },
+                { name: 'Oncology', tag: 'Infusion / J-Codes', link: '/specialties/oncology' },
+                { name: 'Gastroenterology', tag: 'Endoscopy / GI', link: '/specialties/gastroenterology' },
+                { name: 'Podiatry', tag: 'Wound & Q-Modifiers', link: '/specialties/podiatry' },
+                { name: 'Dental Cross-Coding', tag: 'Oral & Sleep', link: '/specialties/dental' },
+                { name: 'Pediatrics', tag: 'VFC & Well-Child', link: '/specialties/pediatrics' },
+                { name: 'OB/GYN', tag: 'Global OB & LARC', link: '/specialties/obgyn' },
+                { name: 'ABA Therapy', tag: 'Autism Services', link: '/specialties/aba-therapy' },
+                { name: 'PME / Occupational', tag: 'Employer Health', link: '/specialties/pme' },
+              ].map((sp) => (
+                <Link
+                  key={sp.link}
+                  to={sp.link}
+                  className="group rounded-xl border border-[#E2E5E0] bg-white p-5 hover:border-[#0284C7] transition-colors flex items-center justify-between gap-3"
+                >
+                  <div>
+                    <p className="font-semibold text-[#0B1F2E] group-hover:text-[#0284C7] transition-colors">{sp.name}</p>
+                    <p className="text-xs text-[#42525E] mt-0.5">{sp.tag}</p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Bottom Summary */}
         <section className="bg-[#FAF9F6] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

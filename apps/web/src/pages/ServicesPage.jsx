@@ -68,12 +68,12 @@ const mainServices = [
     features: ['Denial analysis', 'Appeals management', 'Resubmission', 'Underpayment recovery'],
   },
   {
-    id: 'healthcare-seo',
-    title: 'Healthcare SEO Services',
-    description: 'Search visibility and local patient acquisition strategies built specifically for clinics and specialty groups.',
+    id: 'laboratory-billing',
+    title: 'Laboratory Billing Services',
+    description: 'High-volume diagnostic, toxicology, molecular, and pathology billing with clean CPT/ICD-10 panel mapping.',
     icon: Search,
-    link: '/services/healthcare-seo',
-    features: ['Local SEO', 'Clinical content strategy', 'Digital presence', 'Conversion tracking'],
+    link: '/services/laboratory-billing',
+    features: ['Molecular & PCR', 'Pathology & Tox', 'CLIA compliance', 'Payer appeals'],
   },
 ];
 
@@ -126,22 +126,54 @@ function ServicesPage() {
       <Header />
 
       <main>
-        {/* Hero */}
-        <section className="bg-[#FAF9F6] border-b border-[#E2E5E0] py-16 lg:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#0B1F2E] leading-[1.08]">
-              Complete healthcare billing solutions for your practice.
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#42525E]">
-              From eligibility verification and certified coding to full revenue cycle management, TransMedex helps medical practices collect faster with fewer denials.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/contact" className="btn-primary-brand">
-                Schedule a Consultation <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/pricing" className="btn-secondary-brand">
-                View Pricing Plans
-              </Link>
+        {/* Executive Split Hero */}
+        <section className="bg-[#0B1F2E] text-white py-14 lg:py-20 border-b border-white/10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#132B3D] px-3.5 py-1 text-xs font-medium text-slate-200 mb-4">
+                <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+                <span>End-to-End Revenue Cycle Management · 40+ Specialties</span>
+              </div>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-[1.08]">
+                Complete healthcare billing solutions for your practice.
+              </h1>
+              <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-300">
+                From upfront eligibility verification and certified coding to clearinghouse scrubbing and A/R recovery, TransMedex helps practices collect faster with fewer denials.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/contact" className="btn-primary-brand h-12 px-7">
+                  Schedule a Consultation <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link to="/pricing" className="inline-flex items-center justify-center rounded-lg border border-white/25 px-7 h-12 text-sm sm:text-base font-semibold text-white hover:bg-white/10 transition-colors">
+                  View Pricing Plans
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#132B3D] shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1666214280250-41f16ba24a26?auto=format&fit=crop&w=1200&q=80"
+                  alt="Medical billing specialist working across dual clinical monitors"
+                  className="w-full h-[250px] sm:h-[300px] object-cover"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div className="grid grid-cols-3 divide-x divide-white/10 p-4 text-center bg-[#132B3D]">
+                  <div>
+                    <div className="font-mono text-xl font-semibold text-[#38BDF8] tabular-nums">98.9%</div>
+                    <div className="text-[11px] text-slate-300 mt-0.5">Clean Claims</div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-xl font-semibold text-white tabular-nums">24 Days</div>
+                    <div className="text-[11px] text-slate-300 mt-0.5">Avg A/R Cycle</div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-xl font-semibold text-[#10B981] tabular-nums">48 Hours</div>
+                    <div className="text-[11px] text-slate-300 mt-0.5">Claim SLA</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

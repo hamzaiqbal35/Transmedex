@@ -4,7 +4,9 @@ import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 function ClearinghousePage() {
   return (
     <ServicePageLayout
+      layoutVariant="pipeline-hero"
       breadcrumbLabel="Clearinghouse"
+      heroImage="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=1200&q=80"
       title="Clearinghouse services"
       subtitle="Streamline your claim submission process with our advanced clearinghouse platform. Submit claims electronically to hundreds of payers, track status in real-time, and receive payments faster with automated ERA processing."
       overviewTitle="Fast, secure claim transmission"

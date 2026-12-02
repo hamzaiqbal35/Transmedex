@@ -4,10 +4,11 @@ import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 function MIPSConsultingPage() {
   return (
     <ServicePageLayout
+      layoutVariant="dark-bento"
       breadcrumbLabel="MIPS Consulting"
       title="MIPS Consulting & Compliance"
       subtitle="Strategic MIPS consulting to optimize performance scores, complete improvement activities, and avoid downward payment adjustments under the Quality Payment Program."
-      heroImage="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80"
+      heroImage="https://images.unsplash.com/photo-1748609160056-7b95f30041f0?auto=format&fit=crop&w=1200&q=80"
       heroChecklistTitle="MIPS Score Optimization"
       heroChecklist={[
         'Avoid Medicare payment penalties',

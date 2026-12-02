@@ -4,6 +4,7 @@ import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 function MedicalBillingPage() {
   return (
     <ServicePageLayout
+      layoutVariant="split-checklist"
       breadcrumbLabel="Medical Billing"
       title="Medical Billing and Coding Services"
       subtitle="End-to-end billing, denial prevention, and transparent reporting so you can focus on patient care while we optimize your revenue."

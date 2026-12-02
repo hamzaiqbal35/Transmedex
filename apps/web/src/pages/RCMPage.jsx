@@ -4,10 +4,11 @@ import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 function RCMPage() {
   return (
     <ServicePageLayout
+      layoutVariant="pipeline-hero"
       breadcrumbLabel="Revenue Cycle Management"
       title="Complete Revenue Cycle Management"
       subtitle="Full-service RCM solutions covering every step from patient intake to final collections, designed to reduce A/R days and accelerate cash flow."
-      heroImage="https://images.unsplash.com/photo-1460925895917-adf4198c838f?auto=format&fit=crop&w=1600&q=80"
+      heroImage="https://images.unsplash.com/photo-1625296276703-3fbc924f07b5?auto=format&fit=crop&w=1200&q=80"
       heroChecklistTitle="End-to-End RCM Solutions"
       heroChecklist={[
         'Patient registration and eligibility',

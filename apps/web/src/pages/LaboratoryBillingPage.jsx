@@ -4,10 +4,11 @@ import ServicePageLayout from '@/components/ServicePageLayout.jsx';
 function LaboratoryBillingPage() {
   return (
     <ServicePageLayout
+      layoutVariant="editorial-light"
       breadcrumbLabel="Laboratory Billing"
       title="Laboratory Billing Services"
       subtitle="Specialized billing for reference laboratories, hospital labs, and pathology services. We master complex CPT/HCPCS coding, LCD compliance, and medical necessity documentation for maximum reimbursement."
-      heroImage="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=1600&q=80"
+      heroImage="https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=1200&q=80"
       heroChecklistTitle="Laboratory Billing Expertise"
       heroChecklist={[
         'Accurate CPT coding for lab tests',

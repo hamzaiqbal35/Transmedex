@@ -1,11 +1,30 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight, Phone } from 'lucide-react';
+import { Check, ArrowRight, Phone, Calculator, ChevronRight } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import { Button } from '@/components/ui/button';
 
 function PricingPage() {
+  const [monthlyCollections, setMonthlyCollections] = useState(85000);
+
+  const estimate = useMemo(() => {
+    let tier = 'TransMedex Classic';
+    let rate = 0.0399;
+    if (monthlyCollections >= 500000) {
+      tier = 'TransMedex Enterprise';
+      rate = 0.0225;
+    } else if (monthlyCollections >= 100000) {
+      tier = 'TransMedex Ultimate';
+      rate = 0.0249;
+    } else if (monthlyCollections >= 50000) {
+      tier = 'TransMedex Pro';
+      rate = 0.0299;
+    }
+    const monthlyFee = Math.round(monthlyCollections * rate);
+    const projectedLift = Math.round(monthlyCollections * 0.15);
+    return { tier, rateLabel: `${(rate * 100).toFixed(2)}%`, monthlyFee, projectedLift };
+  }, [monthlyCollections]);
   const plans = [
     { name: 'TransMedex Enterprise', fee: '2.25% / mo', collections: '$500,000+', isPopular: false },
     { name: 'TransMedex Ultimate', fee: '2.49% / mo', collections: '$100,000 – $5,000,000', isPopular: false },
@@ -127,17 +146,98 @@ function PricingPage() {
       <Header />
 
       <main className="flex-grow">
-        {/* Hero & Plan Matrix */}
-        <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#E2E5E0]">
-          <div className="mx-auto max-w-4xl text-center mb-14">
-            <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#0B1F2E] mb-5">
-              Transparent pricing that scales with your practice.
-            </h1>
-            <p className="text-base sm:text-lg text-[#42525E] leading-relaxed">
-              Pay a straightforward percentage of monthly collections with zero setup charges and no hidden fees.
-            </p>
-          </div>
+        {/* Executive Navy Hero + Interactive ROI Estimator */}
+        <section className="bg-[#0B1F2E] text-white py-14 lg:py-20 border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-6">
+              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs font-medium text-slate-300">
+                <Link to="/" className="hover:text-white transition-colors">Home</Link>
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                <span className="text-white font-semibold">Pricing</span>
+              </nav>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#132B3D] px-3.5 py-1 text-xs font-medium text-slate-200 mb-4">
+                <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+                <span>Zero Setup Fees · No Long-Term Lock-In</span>
+              </div>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08] text-white">
+                Transparent pricing that scales with your practice.
+              </h1>
+              <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+                Pay a straightforward percentage of monthly net collections—we only earn more when your practice collects more.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button asChild className="btn-primary-brand h-12 px-7">
+                  <Link to="/contact">
+                    Request Custom Quote <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </Button>
+                <a href="tel:+16097930400" className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 h-12 text-sm font-semibold text-white hover:bg-white/10 transition-colors tabular-nums">
+                  <Phone className="w-4 h-4 text-[#38BDF8]" /> +1 (609) 793-0400
+                </a>
+              </div>
+            </div>
 
+            {/* Interactive Estimator Card */}
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl border border-white/15 bg-[#132B3D] p-6 sm:p-8 shadow-2xl">
+                <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                  <div className="flex items-center gap-2 font-mono text-xs text-[#38BDF8] font-semibold">
+                    <Calculator className="w-4 h-4" />
+                    <span>COLLECTION &amp; FEE ESTIMATOR</span>
+                  </div>
+                  <span className="rounded-full bg-[#0284C7]/20 px-3 py-0.5 text-xs font-semibold text-[#38BDF8]">
+                    {estimate.tier}
+                  </span>
+                </div>
+
+                <div className="mt-6">
+                  <div className="flex items-baseline justify-between mb-2">
+                    <label htmlFor="collections-slider" className="text-sm text-slate-300">
+                      Estimated Monthly Collections
+                    </label>
+                    <span className="font-display text-2xl font-semibold text-white tabular-nums">
+                      ${monthlyCollections.toLocaleString()}
+                    </span>
+                  </div>
+                  <input
+                    id="collections-slider"
+                    type="range"
+                    min={20000}
+                    max={650000}
+                    step={5000}
+                    value={monthlyCollections}
+                    onChange={(e) => setMonthlyCollections(Number(e.target.value))}
+                    className="w-full accent-[#38BDF8] cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[11px] font-mono text-slate-400 mt-1 tabular-nums">
+                    <span>$20k</span>
+                    <span>$100k</span>
+                    <span>$350k</span>
+                    <span>$650k+</span>
+                  </div>
+                </div>
+
+                <div className="mt-6 grid grid-cols-3 gap-3 pt-5 border-t border-white/10">
+                  <div className="rounded-xl bg-[#0B1F2E]/80 p-3.5 border border-white/10">
+                    <p className="text-[11px] text-slate-400">Tier Rate</p>
+                    <p className="mt-1 font-mono text-lg font-semibold text-[#38BDF8] tabular-nums">{estimate.rateLabel}</p>
+                  </div>
+                  <div className="rounded-xl bg-[#0B1F2E]/80 p-3.5 border border-white/10">
+                    <p className="text-[11px] text-slate-400">Est. Monthly Fee</p>
+                    <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">${estimate.monthlyFee.toLocaleString()}</p>
+                  </div>
+                  <div className="rounded-xl bg-[#0B1F2E]/80 p-3.5 border border-white/10">
+                    <p className="text-[11px] text-slate-400">Est. +15% Lift</p>
+                    <p className="mt-1 font-mono text-lg font-semibold text-[#10B981] tabular-nums">+${estimate.projectedLift.toLocaleString()}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Plan Comparison Matrix */}
+        <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E2E5E0]">
           <div className="mx-auto max-w-6xl w-full">
             {/* Mobile View */}
             <div className="block lg:hidden space-y-6">
