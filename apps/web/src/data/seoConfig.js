@@ -180,28 +180,6 @@ export const seoConfig = {
       "description": "Comprehensive medical auditing to ensure compliance and identify revenue leaks."
     }
   },
-  "/services/healthcare-seo": {
-    "title": "Healthcare SEO Services | TransMedex",
-    "description": "Digital marketing and SEO services tailored for healthcare practices.",
-    "canonical": "https://www.transmedex.org/services/healthcare-seo",
-    "og": {
-      "title": "Healthcare SEO Services | TransMedex",
-      "description": "Digital marketing and SEO services tailored for healthcare practices.",
-      "image": "/logo.png",
-      "url": "https://www.transmedex.org/services/healthcare-seo"
-    },
-    "schema": {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Healthcare SEO Services",
-      "provider": {
-        "@type": "Organization",
-        "name": "TransMedex"
-      },
-      "url": "https://www.transmedex.org/services/healthcare-seo",
-      "description": "Digital marketing and SEO services tailored for healthcare practices."
-    }
-  },
   "/services/medical-billing-coding": {
     "title": "Medical Billing & Coding | TransMedex",
     "description": "Integrated medical billing and coding services for optimal financial performance.",

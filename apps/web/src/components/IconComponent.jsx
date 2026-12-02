@@ -25,7 +25,6 @@ const iconMap = {
   'medical-coding': Code,
   'clearinghouse': Database,
   'medical-audit': ClipboardCheck,
-  'healthcare-seo': TrendingUp,
   'urology': Stethoscope,
   'cardiology': Heart,
   'urgent-care': Activity,

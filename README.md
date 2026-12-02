@@ -18,7 +18,7 @@ A full-stack healthcare Revenue Cycle Management (RCM), medical billing, and cer
   - [Local Development](#local-development)
 - [Production Build & Deployment](#production-build--deployment)
 - [API Reference](#api-reference)
-- [SEO & Metadata Architecture](#seo--metadata-architecture)
+- [Metadata & Indexing Architecture](#metadata--indexing-architecture)
 - [Security & Performance Engineering](#security--performance-engineering)
 - [Scripts Reference](#scripts-reference)
 - [License](#license)
@@ -54,11 +54,11 @@ TransMedex is structured as an npm-workspaces monorepo decoupling the React clie
 
 ## Core Platform Capabilities
 
-- **All 50 US States Coverage (`/states`, `/states/[state]`):** Localized billing compliance, payer rules, and dedicated regional photography across featured states (`Texas`, `California`, `Florida`, `New York`, `New Jersey`, `Delaware`, `Pennsylvania`, `Nevada`) and state directories.
-- **33+ EHR & PM Integrations (`/emr`, `/emr/[platform]`):** Searchable and filterable platform directory with deep-integration pages for `Epic`, `athenahealth`, `AdvancedMD`, `ICANotes`, `NextGen`, and `CareCloud`.
-- **Billing & RCM Services (`/services/[slug]`):** Dedicated workflows for Medical Billing, Revenue Cycle Management, Medical Coding, Laboratory Billing, Medical Billing Audits, Clearinghouse Services, MIPS Consulting, Eligibility Verification, and Healthcare SEO.
-- **Medical Specialties (`/specialties/[slug]`):** Tailored CPT/ICD-10 challenges, coding accuracy guarantees, and clinical workflows across 75+ specialties.
-- **Knowledge Base & Case Studies (`/resources/blog`, `/resources/case-studies`):** Filterable billing/coding guides and measured outcomes.
+- **All 50 US States Coverage (`/states`, `/states/[state]`):** Localized billing compliance, Medicare MAC jurisdictions, Medicaid programs, regional payers, and unique regional photography across 8 flagship state pages and 42 state profiles (`StateTemplate` + 5 layout archetypes in `StateLayouts.jsx`).
+- **33+ EHR & PM Integrations (`/emr`, `/emr/[platform]`):** Searchable, filterable platform directory with 6 flagship deep-integration pages (`Epic`, `athenahealth`, `AdvancedMD`, `ICANotes`, `NextGen`, `CareCloud`) and 27 platform profiles (`EMRTemplate` + 5 layout archetypes in `EMRLayouts.jsx`).
+- **Billing & RCM Services (`/services/[slug]`):** Dedicated workflows with 4 layout variants (`ServicePageLayout.jsx`) for Medical Billing, Revenue Cycle Management, Medical Coding, Laboratory Billing, Medical Billing Audits, Clearinghouse Services, MIPS Consulting, and Eligibility Verification.
+- **Medical Specialties (`/specialties/[slug]`):** Tailored CPT/HCPCS/ICD-10 challenges, coding accuracy controls, and clinical workflows across 40+ specialties (`SpecialtyTemplate.jsx`).
+- **Pricing, Case Studies, Knowledge Base & Legal:** Interactive Collection & Fee Estimator (`/pricing`), filterable Case Studies (`/resources/case-studies`), 36 AAPC-reviewed Blog guides with reading-time badges & sticky Table of Contents (`/resources/blog`), and dedicated HIPAA Privacy Policy (`/resources/privacy-policy`) and Terms of Service (`/resources/terms-of-service`).
 
 ---
 
@@ -126,19 +126,19 @@ Transmedex/
 │       │   ├── robots.txt
 │       │   └── sitemap.xml
 │       ├── src/
-│       │   ├── components/        # Header, Footer, SEOHead, ScrollToTop, shared Layouts
-│       │   ├── data/              # seoConfig.js, blogData.js, caseStudiesData.js, testimonials
-│       │   ├── pages/             # Route views (Home, Services, EHR, States, Specialties, Blog)
+│       │   ├── components/        # Header, Footer, SEOHead, ScrollToTop, EMR/State/Service Layouts
+│       │   ├── data/              # seoConfig, emrPlatformsData, statesData, blogData, blogEnrichment, caseStudiesData
+│       │   ├── pages/             # Route views (Home, Services, EHR, States, Specialties, Blog, Legal)
 │       │   ├── App.jsx
 │       │   └── index.css
 │       ├── tools/                 # run-build.mjs, prerender.js, generate-llms.js
 │       ├── index.html
 │       ├── package.json
+│       ├── vercel.json            # Vercel build config, SPA rewrites & edge security headers
 │       └── vite.config.js
 │
 ├── .gitignore
 ├── package.json                   # Root npm workspace scripts
-├── vercel.json                    # Vercel build config, SPA rewrites & edge security headers
 └── README.md
 ```
 
@@ -172,6 +172,7 @@ SMTP_HOST=smtp.your-mail-provider.com
 SMTP_PORT=465
 SMTP_USER=inquiries@transmedex.org
 SMTP_PASS=your_secure_smtp_password
+MAIL_FROM=info@transmedex.org
 MAIL_TO=leads@transmedex.org
 ```
 
@@ -198,14 +199,14 @@ npm run build
 
 This executes [run-build.mjs](./apps/web/tools/run-build.mjs) across three steps:
 1. Generates `apps/web/public/llms.txt` (`generate-llms.js`).
-2. Builds the Vite production bundle into `dist/apps/web/`.
-3. Updates `sitemap.xml` and runs prerendering when outside CI/Vercel environments (`prerender.js`).
+2. Builds the Vite production bundle into `apps/web/dist/`.
+3. Updates `sitemap.xml` and generates 173 static HTML route snapshots in CI/Vercel (`prerender.js`).
 
 ### Deploying to Vercel
 
-Vercel deployment is configured via [vercel.json](./vercel.json):
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist/apps/web`
+Vercel deployment is configured via [apps/web/vercel.json](./apps/web/vercel.json) (with Vercel Root Directory set to `apps/web`):
+- **Build Command:** `node tools/run-build.mjs`
+- **Output Directory:** `dist` (resolved inside `apps/web/dist`)
 - **Security Headers & Rewrites:** Automatically attaches strict CSP, HSTS (`max-age=31536000; includeSubDomains; preload`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy` on all responses while rewriting SPA routes cleanly to `/index.html`.
 
 ### Running with Express in Production
@@ -214,7 +215,7 @@ Vercel deployment is configured via [vercel.json](./vercel.json):
 npm start
 ```
 
-Serves both `/hcgi/api/*` endpoints and static assets from `dist/apps/web/`.
+Serves both `/hcgi/api/*` endpoints and static assets from `apps/web/dist/`.
 
 ---
 
@@ -230,7 +231,7 @@ Validates practice consultation inquiries (`name`, `email`, `phone`, `practiceNa
 
 ---
 
-## SEO & Metadata Architecture
+## Metadata & Indexing Architecture
 
 Managed through [seoConfig.js](./apps/web/src/data/seoConfig.js) and [SEOHead.jsx](./apps/web/src/components/SEOHead.jsx):
 

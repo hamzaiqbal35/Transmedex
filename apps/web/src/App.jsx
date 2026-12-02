@@ -44,7 +44,6 @@ const RCMPage = lazy(() => import('@/pages/RCMPage.jsx'));
 const MedicalCodingPage = lazy(() => import('@/pages/MedicalCodingPage.jsx'));
 const ClearinghousePage = lazy(() => import('@/pages/ClearinghousePage.jsx'));
 const MedicalAuditPage = lazy(() => import('@/pages/MedicalAuditPage.jsx'));
-const HealthcareSEOPage = lazy(() => import('@/pages/HealthcareSEOPage.jsx'));
 const LaboratoryBillingPage = lazy(() => import('@/pages/LaboratoryBillingPage.jsx'));
 const MIPSConsultingPage = lazy(() => import('@/pages/MIPSConsultingPage.jsx'));
 const PatientBenefitsEligibilityPage = lazy(() => import('@/pages/PatientBenefitsEligibilityPage.jsx'));
@@ -85,7 +84,6 @@ function App() {
         <Route path="/services/medical-coding" element={<MedicalCodingPage />} />
         <Route path="/services/clearinghouse" element={<ClearinghousePage />} />
         <Route path="/services/medical-audit" element={<MedicalAuditPage />} />
-        <Route path="/services/healthcare-seo" element={<HealthcareSEOPage />} />
         <Route path="/services/medical-billing-coding" element={<MedicalBillingCodingPage />} />
         <Route path="/services/mips-consulting" element={<MIPSConsultingPage />} />
         <Route path="/services/laboratory-billing" element={<LaboratoryBillingPage />} />
