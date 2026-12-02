@@ -45,23 +45,51 @@ router.post('/', contactRateLimit, async (req, res) => {
 		const { firstName, lastName, email, phone, practiceName, numberOfPhysicians, message } = sanitized;
 		const mailTo = process.env.MAIL_TO || process.env.SMTP_USER;
 		const smtpUser = process.env.SMTP_USER;
+		const mailFrom = process.env.MAIL_FROM || smtpUser;
+
+		const notificationText = [
+			`New Contact Form Submission — ${practiceName}`,
+			'',
+			`Name: ${firstName} ${lastName}`,
+			`Email: ${email}`,
+			`Phone: ${phone}`,
+			`Practice: ${practiceName}`,
+			`Physicians: ${numberOfPhysicians}`,
+			'',
+			'Message:',
+			message,
+		].join('\n');
 
 		// ── Send notification to TransMedex team ──────────────
 		await transporter.sendMail({
-			from: `"TransMedex Website" <${smtpUser}>`,
+			from: `"TransMedex Website" <${mailFrom}>`,
 			to: mailTo,
 			replyTo: email,
-			subject: `New Contact Form — ${firstName} ${lastName} (${practiceName})`,
+			subject: `New Contact Form: ${firstName} ${lastName} (${practiceName})`,
+			text: notificationText,
 			html: contactNotificationHtml(sanitized),
 		});
 
 		logger.info(`Contact notification email sent to ${mailTo} from ${email}`);
 
+		const autoReplyText = [
+			`Hi ${firstName},`,
+			'',
+			'Thank you for contacting TransMedex. We have received your inquiry and a senior billing specialist will respond within one business day.',
+			'',
+			'If you need immediate assistance, please call +1 (609) 793-0400 or email info@transmedex.org.',
+			'',
+			'Best regards,',
+			'TransMedex Revenue Cycle Team',
+		].join('\n');
+
 		// ── Send auto-reply to the customer ──────────────────
 		await transporter.sendMail({
-			from: `"TransMedex" <${smtpUser}>`,
+			from: `"TransMedex" <${mailFrom}>`,
 			to: email,
-			subject: 'Thank you for contacting TransMedex!',
+			replyTo: mailTo,
+			subject: 'We received your TransMedex inquiry',
+			text: autoReplyText,
 			html: contactAutoReplyHtml({ firstName }),
 		});
 
